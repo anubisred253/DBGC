@@ -1,0 +1,13 @@
+2026-12-28 14:17:33.073 | DISPLAY: Using 960x720 window size in windowed mode on display-0
+2026-12-28 14:17:33.156 | OPENGL: Version: 3.3, GLSL version: 3.30 - Build 20.19.15.4835, vendor: Intel
+2026-12-28 14:17:33.157 | RENDER: Using shader 'interpolation/nearest'
+2026-12-28 14:17:33.160 | RENDER: Auto-switched to P22 CRT color profile
+2026-12-28 14:17:33.161 | RENDER: Auto-switched to 7800K colour temperature
+2026-12-28 14:17:33.161 | RENDER: Deinterlacing disabled
+2026-12-28 14:17:33.161 | RENDER: Dedithering disabled
+2026-12-28 14:17:33.273 | RENDER: Auto-switched to P22 CRT color profile
+2026-12-28 14:17:33.273 | RENDER: Auto-switched to 7800K colour temperature
+2026-12-28 14:17:33.303 | DISPLAY: VGA 720x400 16-colour text mode 03h at 70.087 Hz, scaled to 960x533 pixels with 1:1 (1:1) pixel aspect ratio
+2026-12-28 14:17:33.303 | DISPLAY: Presenting at DOS rate without vsync
+2026-12-28 14:17:33.331 | DISPLAY: VGA 320x200 256-colour graphics mode 13h at 70.086 Hz, scaled to 960x600 pixels with 1:1 (1:1) pixel aspect ratio
+exit=0

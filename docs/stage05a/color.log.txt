@@ -1,0 +1,10 @@
+2026-12-28 14:17:41.715 | DISPLAY: Using 1067x800 window size in windowed mode on display-0
+2026-12-28 14:17:41.804 | OPENGL: Version: 3.3, GLSL version: 3.30 - Build 20.19.15.4835, vendor: Intel
+2026-12-28 14:17:41.804 | RENDER: Using shader 'interpolation/catmull-rom'
+2026-12-28 14:17:41.825 | DISPLAY: Scaling viewport by 100% horizontally and 90% vertically
+2026-12-28 14:17:41.825 | RENDER: Deinterlacing enabled ('light' strength)
+2026-12-28 14:17:41.825 | RENDER: Dedithering enabled (35 strength)
+2026-12-28 14:17:41.973 | DISPLAY: VGA 720x400 16-colour text mode 03h at 70.087 Hz, scaled to 1067x720 pixels with 1:1.21462 (1067:1296) pixel aspect ratio
+2026-12-28 14:17:41.973 | DISPLAY: Presenting at 60 Hz host rate with vsync
+2026-12-28 14:17:42.001 | DISPLAY: VGA 320x200 256-colour graphics mode 13h at 70.086 Hz, scaled to 1067x720 pixels with 1:1.07966 (1067:1152) pixel aspect ratio
+exit=0

@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:vm="using:DBGC.Desktop" x:Class="DBGC.Desktop.LibraryManager" x:DataType="vm:LibraryViewModel">
+ <UserControl.Styles>
+  <Style Selector="Button.text"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#92E6CF"/></Style>
+  <Style Selector="Border.group"><Setter Property="Background" Value="#1F2B3B"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="16,12"/></Style>
+ </UserControl.Styles>
+ <Grid Margin="26,22" RowDefinitions="Auto,*,Auto,Auto" RowSpacing="14">
+  <Grid ColumnDefinitions="*,Auto">
+   <TextBlock Text="游戏库管理" FontSize="23" FontWeight="Bold" VerticalAlignment="Center"/>
+   <Button Grid.Column="1" Click="ClosePanel" IsEnabled="{Binding !Busy}" Background="Transparent" ToolTip.Tip="关闭 (Esc)" AutomationProperties.Name="关闭">
+    <PathIcon Width="14" Height="14" Data="M0 1L1 0 6 5 11 0 12 1 7 6 12 11 11 12 6 7 1 12 0 11 5 6Z"/>
+   </Button>
+  </Grid>
+  <Grid Grid.Row="1" RowDefinitions="*,Auto" RowSpacing="12" IsVisible="{Binding !Choosing}" IsEnabled="{Binding !Busy}">
+   <Border Classes="group">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="6">
+     <Grid ColumnDefinitions="*,Auto">
+      <TextBlock Text="游戏来源" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <Button Grid.Column="1" Classes="text" Content="＋ 添加目录" Click="AddSource"/>
+     </Grid>
+     <TextBlock Grid.Row="1" Classes="muted" Text="每款游戏放在独立子目录。更新时合并所有来源，离线目录保留原记录。"/>
+     <ListBox Grid.Row="2" Classes="tags" ItemsSource="{Binding Sources}" SelectedItem="{Binding CurrentSource}" Margin="0,4">
+      <ListBox.ItemTemplate>
+       <DataTemplate x:DataType="x:String">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,3">
+         <PathIcon Width="17" Height="14" Foreground="#7FE3C9" Data="M1 4H10L13 7H23V21H1Z M3 6V19H21V9H12L9 6Z"/>
+         <TextBlock Grid.Column="1" Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding}"/>
+        </Grid>
+       </DataTemplate>
+      </ListBox.ItemTemplate>
+     </ListBox>
+     <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+      <Button Classes="text" Content="使用默认目录" Click="DefaultSource" ToolTip.Tip="添加程序旁的 Games 目录"/>
+      <Button Grid.Column="2" Content="打开目录" Click="OpenSource" IsEnabled="{Binding CurrentSource, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+      <Button Grid.Column="3" Content="移除目录" Click="RemoveSource" Foreground="#FFB8AD" IsEnabled="{Binding CurrentSource, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+     </Grid>
+    </Grid>
+   </Border>
+   <Border Classes="group" Grid.Row="1">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+     <StackPanel VerticalAlignment="Center" Spacing="4">
+      <TextBlock Text="索引数据库" FontWeight="SemiBold"/>
+      <TextBlock Text="{Binding DatabasePath}" ToolTip.Tip="{Binding DatabasePath}" Classes="muted" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7">
+      <Button Content="备份数据库" Click="Backup"/>
+      <Button Content="恢复数据库" Click="Restore"/>
+      <Button Content="重建索引" Click="Rebuild"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+  </Grid>
+  <Border Grid.Row="1" IsVisible="{Binding Choosing}" Classes="group">
+   <StackPanel VerticalAlignment="Center" Spacing="14">
+    <TextBlock Text="发现多个启动文件" FontSize="18" FontWeight="SemiBold"/>
+    <ComboBox ItemsSource="{Binding Pending}" SelectedItem="{Binding Candidate}" HorizontalAlignment="Stretch"/>
+    <TextBlock Classes="muted" Text="{Binding Candidate.Root}" TextWrapping="Wrap"/>
+    <ComboBox ItemsSource="{Binding Candidate.Entries}" SelectedItem="{Binding Choice}" HorizontalAlignment="Stretch"/>
+    <StackPanel Orientation="Horizontal" Spacing="10">
+     <Button Content="确认入口" Classes="primary" Command="{Binding ConfirmCommand}"/>
+     <Button Content="跳过剩余项目" Command="{Binding CancelCommand}"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <ScrollViewer Grid.Row="2" MaxHeight="60">
+   <SelectableTextBlock Text="{Binding Message}" Foreground="#B8C6D9" TextWrapping="Wrap" FontSize="13"/>
+  </ScrollViewer>
+  <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding !Choosing}">
+   <TextBlock Classes="muted" VerticalAlignment="Center" Text="备份包含来源、索引和个人设置。游戏文件、档案与存档需单独保存。"/>
+   <Button Grid.Column="1" Classes="primary" Content="更新游戏库" Click="Update" IsVisible="{Binding !Busy}"/>
+   <Button Grid.Column="1" Content="取消更新" Command="{Binding StopScanCommand}" IsVisible="{Binding Scanning}"/>
+  </Grid>
+ </Grid>
+</UserControl>

@@ -1,0 +1,25 @@
+CONFIG -get
+sblaster.sbtype = none
+midi.mididevice = none
+midi.mpu401 = none
+mixer.nosound = on
+mouse.mouse_capture = nomouse
+joystick.joysticktype = disabled
+dos.keyboard_layout = uk
+
+MIXER
+[37;1mChannel      Volume    Volume (dB)   Mode     Xfeed  Reverb  Chorus[0m
+[36;1mMASTER[0m        50:50    -6.00:-6.00   Stereo       -       -       -
+[36;1mPCSPEAKER[0m    100:100   +0.00:+0.00   Mono         -     off     off
+
+
+Staging
+2026-12-28 14:44:35.459 | MIXER: Sound output disabled ('nosound' mode)
+2026-12-28 14:44:35.459 | MIXER: Reverb disabled
+2026-12-28 14:44:35.459 | MIXER: Master compressor enabled
+2026-12-28 14:44:35.459 | MIDI: MIDI device set to 'none'; disabling MIDI output
+2026-12-28 14:44:35.477 | LOCALE: Loaded keyboard layout 'uk' - 'UK (standard, QWERTY)'
+2026-12-28 14:44:35.672 | MOUSE: Control is disabled
+2026-12-28 14:44:35.673 | MAPPER: Joystick subsystem disabled
+2026-12-28 14:44:35.674 | MAPPER: Loaded default key bindings
+exit=0

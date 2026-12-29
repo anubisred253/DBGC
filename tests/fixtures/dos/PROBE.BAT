@@ -1,0 +1,3 @@
+@echo off
+echo DBGC_STAGE00_OK
+echo DBGC_STAGE00_OK>RESULT.TXT

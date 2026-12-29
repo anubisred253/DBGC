@@ -1,0 +1,231 @@
+<Window Icon="avares://DBGC.Desktop/Assets/dbgc.ico" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:vm="using:DBGC.Desktop" xmlns:core="using:DBGC.Core"
+ x:Class="DBGC.Desktop.LibraryWindow" x:DataType="vm:LibraryViewModel"
+ Title="DBGC · 游戏库" Width="1280" Height="820" MinWidth="940" MinHeight="620"
+ Background="#10141E" Foreground="#EFF3FA" RequestedThemeVariant="Dark"
+ WindowStartupLocation="CenterScreen" DragDrop.AllowDrop="True">
+ <Window.Styles>
+  <Style Selector="Button">
+   <Setter Property="CornerRadius" Value="7"/><Setter Property="Padding" Value="12,9"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/>
+   <Setter Property="Background" Value="#273041"/><Setter Property="BorderThickness" Value="0"/>
+  </Style>
+  <Style Selector="Button.primary">
+   <Setter Property="Background" Value="#73E3BF"/><Setter Property="Foreground" Value="#0B2825"/>
+   <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style Selector="Button.nav">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="HorizontalAlignment" Value="Stretch"/>
+   <Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Padding" Value="10,11"/>
+  </Style>
+  <Style Selector="Button.active"><Setter Property="Background" Value="#1B3839"/><Setter Property="Foreground" Value="#81EED1"/></Style>
+  <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="#A1AFC4"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style Selector="TextBox"><Setter Property="CornerRadius" Value="6"/></Style>
+  <Style Selector="ListBox"><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="0"/></Style>
+  <Style Selector="ListBox.tags ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#2A394A"/><Setter Property="CornerRadius" Value="6"/></Style>
+  <Style Selector="ListBox.wall ListBoxItem"><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0"/><Setter Property="Focusable" Value="False"/></Style>
+  <Style Selector="ListBox.wall ListBoxItem /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent"/></Style>
+  <Style Selector="Border.tile"><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="2"/></Style>
+  <Style Selector="Border.tile:pointerover"><Setter Property="BorderBrush" Value="#637388"/></Style>
+  <Style Selector="Border.tile.current"><Setter Property="BorderBrush" Value="#73E3BF"/></Style>
+  <Style Selector="Border.tile.current:focus-visible"><Setter Property="BorderBrush" Value="White"/></Style>
+  <Style Selector="Button.chrome">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="CornerRadius" Value="0"/>
+   <Setter Property="Width" Value="46"/><Setter Property="Height" Value="40"/>
+  </Style>
+  <Style Selector="Button#CloseWindow:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#C04248"/></Style>
+  <Style Selector="Button.action"><Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="Height" Value="40"/><Setter Property="Padding" Value="6"/></Style>
+ </Window.Styles>
+ <Grid RowDefinitions="Auto,*">
+  <Grid Name="TitleStrip" Background="#0D111B" Height="40" ColumnDefinitions="*,Auto" >
+   <Border Name="DragArea" Background="Transparent" Padding="18,0">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
+     <PathIcon Width="20" Height="16" Foreground="#73E3BF" Data="M0,0 L12,10 0,20 0,15 6,10 0,5Z M12,16 H26 V20 H12Z"/>
+     <TextBlock Text="DBGC" FontWeight="Bold" LetterSpacing="1.5"/>
+     <TextBlock Text="DOSBox Game Center" Classes="muted" VerticalAlignment="Center"/>
+    </StackPanel>
+   </Border>
+   <StackPanel Grid.Column="1" Orientation="Horizontal">
+    <Button Classes="chrome" Name="Minimize" ToolTip.Tip="最小化" AutomationProperties.Name="最小化"><PathIcon Width="12" Height="1" Data="M0 0H12V1H0Z"/></Button>
+    <Button Classes="chrome" Name="Maximize" ToolTip.Tip="最大化 / 还原" AutomationProperties.Name="最大化或还原"><PathIcon Name="SizeGlyph" Width="12" Height="12" Data="M0 0H12V12H0Z M1 1V11H11V1Z"/></Button>
+    <Button Classes="chrome" Name="CloseWindow" ToolTip.Tip="关闭" AutomationProperties.Name="关闭"><PathIcon Width="12" Height="12" Data="M0 1L1 0 6 5 11 0 12 1 7 6 12 11 11 12 6 7 1 12 0 11 5 6Z"/></Button>
+   </StackPanel>
+  </Grid>
+ <Grid Grid.Row="1" Name="LibrarySurface" RowDefinitions="*,Auto" Background="#10141E">
+  <Grid ColumnDefinitions="174,*,316" IsEnabled="{Binding !Busy}">
+   <Border Background="#151B27" Padding="15,24,15,16">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="17">
+     <TextBlock Text="游戏库" Margin="10,0" Classes="muted" LetterSpacing="2"/>
+     <StackPanel Grid.Row="1" Spacing="4" IsEnabled="{Binding !Dirty}">
+      <Button Classes="nav" Classes.active="{Binding AllActive}" Command="{Binding FilterCommand}" CommandParameter="all">
+       <StackPanel Orientation="Horizontal" Spacing="9"><TextBlock Text="▦   全部游戏"/><TextBlock Classes="muted" VerticalAlignment="Center" Text="{Binding Total}"/></StackPanel>
+      </Button>
+      <Button Classes="nav" Classes.active="{Binding OnlyStars}" Command="{Binding FilterCommand}" CommandParameter="stars">
+       <StackPanel Orientation="Horizontal" Spacing="9"><TextBlock Text="★   我的收藏"/><TextBlock Classes="muted" VerticalAlignment="Center" Text="{Binding StarCount}"/></StackPanel>
+      </Button>
+      <Button Classes="nav" Classes.active="{Binding Recent}" Command="{Binding FilterCommand}" CommandParameter="recent" Content="◷   最近运行"/>
+     </StackPanel>
+     <TextBlock Grid.Row="2" Classes="muted" Margin="10,8,0,0" Text="游戏标签" LetterSpacing="2"/>
+     <ListBox Classes="tags" Grid.Row="3" ItemsSource="{Binding Categories}" SelectedItem="{Binding ActiveTag}" IsEnabled="{Binding !Dirty}"/>
+     <StackPanel Grid.Row="4" Spacing="6" IsEnabled="{Binding !Dirty}">
+      <Button Classes="nav" Content="全局设置" Click="GlobalSettings" IsEnabled="{Binding Opened}"/>
+      <Button Classes="nav" Content="游戏库管理" Click="ManageLibrary" IsEnabled="{Binding Opened}"/>
+      <Button Classes="nav" Content="关于 DBGC" Click="About"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Grid Grid.Column="1" Margin="20,24,14,12" RowDefinitions="Auto,Auto,*" RowSpacing="18" IsEnabled="{Binding !Dirty}">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+     <TextBlock Text="{Binding Heading}" FontSize="23" FontWeight="Bold" VerticalAlignment="Center"/>
+     <TextBlock Grid.Column="1" Text="{Binding Items.Count, StringFormat='{}{0} 款'}" Classes="muted" VerticalAlignment="Center"/>
+     <Button Grid.Column="2" Classes.active="{Binding !Compact}" Click="WallMode" Content="▦  海报"/>
+     <Button Grid.Column="3" Classes.active="{Binding Compact}" Click="ListMode" Content="☰  列表"/>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+     <TextBox Name="Search" Text="{Binding Query}" PlaceholderText="搜索游戏、别名或标签" ToolTip.Tip="Ctrl + F"/>
+     <ComboBox Grid.Column="1" Width="106" ItemsSource="{Binding Genres}" SelectedItem="{Binding Genre}"/>
+     <ComboBox Grid.Column="2" Width="112" ItemsSource="{Binding Sorts}" SelectedIndex="{Binding SortIndex}"/>
+    </Grid>
+    <Grid Grid.Row="2" Name="Browser" SizeChanged="WallResized">
+     <ListBox Name="Wall" Classes="wall" ItemsSource="{Binding Rows}" IsVisible="{Binding !Compact}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel CacheLength="0"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+      <ListBox.ItemTemplate>
+       <DataTemplate x:CompileBindings="False">
+        <ItemsControl ItemsSource="{Binding}">
+         <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+         <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:Cover" x:CompileBindings="True">
+           <StackPanel Width="{Binding Width}" Background="Transparent" PointerPressed="SelectCard" ContextRequested="GameMenu">
+            <Border Classes="tile" Classes.current="{Binding Current}" Margin="4,2,4,0" CornerRadius="10" Padding="3" Focusable="True" Height="{Binding Height}" ClipToBounds="True">
+             <Border CornerRadius="6" ClipToBounds="True" Background="#202737">
+              <Grid>
+               <PathIcon Width="28" Height="28" Foreground="#78869A" IsVisible="{Binding Path, Converter={x:Static ObjectConverters.IsNull}}" Data="M11 2H13V11H22V13H13V22H11V13H2V11H11Z"/>
+               <vm:Thumbnail File="{Binding Path}" Stretch="UniformToFill"/>
+               <Border Background="#DD111723" CornerRadius="12" IsVisible="{Binding Game.Favorite}" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="6" Padding="6,2">
+                <TextBlock Text="★" Foreground="#FFCA72"/>
+               </Border>
+              </Grid>
+             </Border>
+            </Border>
+            <TextBlock Margin="9,7,9,0" Text="{Binding Game.Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+            <TextBlock Margin="9,3,9,16" Classes="muted" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis"/>
+           </StackPanel>
+          </DataTemplate>
+         </ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </DataTemplate>
+      </ListBox.ItemTemplate>
+     </ListBox>
+     <Grid RowDefinitions="Auto,*" IsVisible="{Binding Compact}">
+      <Grid Height="32" Margin="12,0,14,0" IsVisible="{Binding !Empty}">
+       <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="{Binding NameWidth, Mode=TwoWay}" MinWidth="112" MaxWidth="540"/>
+        <ColumnDefinition Width="8"/><ColumnDefinition Width="*" MinWidth="126"/><ColumnDefinition Width="60"/>
+       </Grid.ColumnDefinitions>
+       <TextBlock Classes="muted" Text="游戏名称"/>
+       <GridSplitter Grid.Column="1" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="#56677B" Width="2" Height="18" VerticalAlignment="Top" ToolTip.Tip="拖动调整列宽"/>
+       <TextBlock Grid.Column="2" Classes="muted" Text="最近运行" Margin="8,0"/>
+       <TextBlock Grid.Column="3" Classes="muted" Text="次数" HorizontalAlignment="Right"/>
+      </Grid>
+     <ListBox Grid.Row="1" Name="Table" Classes="tags" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" DoubleTapped="DoublePlay" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+      <ListBox.ItemTemplate>
+       <DataTemplate x:DataType="core:LibraryItem">
+        <Grid ContextRequested="GameMenu" Background="Transparent" Margin="0,3" ToolTip.Tip="{Binding Root}">
+         <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{Binding $parent[Window].((vm:LibraryViewModel)DataContext).NameWidth}"/>
+          <ColumnDefinition Width="*"/><ColumnDefinition Width="60"/>
+         </Grid.ColumnDefinitions>
+         <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+         <TextBlock Grid.Column="1" Margin="16,0,0,0" Classes="muted" VerticalAlignment="Center" Text="{Binding LastRun}"/>
+         <TextBlock Grid.Column="2" Classes="muted" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding Plays}"/>
+        </Grid>
+       </DataTemplate>
+      </ListBox.ItemTemplate>
+     </ListBox>
+     </Grid>
+     <StackPanel IsVisible="{Binding Empty}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" MaxWidth="320">
+      <PathIcon Width="54" Height="42" Foreground="#73E3BF" Data="M0,2 H9 L12,5 H27 V8 H3 V20 H25 V10 H28 V23 H0 Z M12,11 H15 V14 H18 V17 H15 V20 H12 V17 H9 V14 H12 Z"/>
+      <TextBlock Text="{Binding EmptyText}" TextAlignment="Center" FontWeight="Bold" FontSize="19"/>
+      <TextBlock Text="请在左下角的游戏库管理中更新游戏库。" Classes="muted" HorizontalAlignment="Center" IsVisible="{Binding NoGames}"/>
+      <Button HorizontalAlignment="Center" Content="清除筛选" Command="{Binding FilterCommand}" CommandParameter="all" IsVisible="{Binding !NoGames}"/>
+     </StackPanel>
+    </Grid>
+   </Grid>
+   <Border Grid.Column="2" Background="#191F2D" Padding="18,22">
+    <Grid>
+     <TextBlock IsVisible="{Binding Empty}" Text="选中游戏后查看详情" Classes="muted" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     <Grid IsVisible="{Binding !Empty}" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+      <Grid ColumnDefinitions="*,Auto">
+       <TextBlock Classes="muted" LetterSpacing="2" Text="游戏详情" VerticalAlignment="Center"/>
+       <Button Grid.Column="1" Content="{Binding StarLabel}" Command="{Binding StarCommand}" IsEnabled="{Binding !Dirty}"/>
+      </Grid>
+      <ScrollViewer Grid.Row="1" Name="DetailScroll">
+       <StackPanel Spacing="11" Margin="0,0,5,0">
+        <TextBlock Text="{Binding Problem}" Foreground="#FFBD82" TextWrapping="Wrap" IsVisible="{Binding Problem, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+        <StackPanel Spacing="11" IsVisible="{Binding !Editing}">
+         <Border Name="DetailPoster" Width="180" Height="240" CornerRadius="9" ClipToBounds="True" Background="#222C3D" ContextRequested="PosterMenu" Tapped="PickDetailPoster" Cursor="Hand" ToolTip.Tip="点击或拖入海报 · 右键管理">
+          <Grid>
+           <PathIcon Width="30" Height="30" Foreground="#78869A" IsVisible="{Binding Poster, Converter={x:Static ObjectConverters.IsNull}}" Data="M11 2H13V11H22V13H13V22H11V13H2V11H11Z"/>
+           <Image Source="{Binding Poster}" Stretch="UniformToFill"/>
+          </Grid>
+         </Border>
+         <TextBlock Text="{Binding GameTitle}" FontSize="23" FontWeight="Bold" TextWrapping="Wrap"/>
+         <TextBlock Text="{Binding Summary}" IsVisible="{Binding Summary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Foreground="#83E1C7" TextWrapping="Wrap"/>
+         <TextBlock Text="{Binding Details}" Classes="muted"/>
+         <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+          <Button Grid.Column="0" Classes="action primary" Command="{Binding PlayCommand}" IsEnabled="{Binding Editable}" ToolTip.Tip="运行游戏" AutomationProperties.Name="运行游戏"><PathIcon Width="18" Height="18" Data="M5 3L21 12 5 21Z"/></Button>
+          <Button Grid.Column="1" Classes="action" Click="Settings" IsEnabled="{Binding Editable}" ToolTip.Tip="运行设置" AutomationProperties.Name="运行设置"><PathIcon Width="18" Height="18" Data="M2 5H6V3H9V5H22V7H9V9H6V7H2Z M2 11H15V9H18V11H22V13H18V15H15V13H2Z M2 17H8V15H11V17H22V19H11V21H8V19H2Z"/></Button>
+          <Button Grid.Column="2" Classes="action" Click="Edit" IsEnabled="{Binding Editable}" ToolTip.Tip="编辑资料" AutomationProperties.Name="编辑资料"><PathIcon Width="18" Height="18" Data="M3 17L16 4 20 8 7 21 2 22Z M17 3L19 1 23 5 21 7Z"/></Button>
+          <Button Grid.Column="3" Classes="action" Click="OpenFolder" ToolTip.Tip="打开目录" AutomationProperties.Name="打开目录"><PathIcon Width="18" Height="18" Data="M1 4H10L13 7H23V21H1Z M3 6V19H21V9H12L9 6Z"/></Button>
+         </Grid>
+         <TextBlock Text="{Binding Tags}" TextWrapping="Wrap" Foreground="#9FB4DF" IsVisible="{Binding Tags, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+         <TextBlock Text="{Binding Description}" TextWrapping="Wrap" LineHeight="22" IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+         <TextBlock Text="{Binding Selected.FolderName, StringFormat='目录　{0}'}" Classes="muted" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Selected.Root}"/>
+         <Button Name="ShotEmpty" IsVisible="{Binding !HasShot}" Content="＋  添加截图" Click="ImportShot" HorizontalAlignment="Stretch" IsEnabled="{Binding Editable}"/>
+         <ItemsControl Name="ShotView" ItemsSource="{Binding Shots}">
+          <ItemsControl.ItemTemplate><DataTemplate x:DataType="vm:MediaFile">
+           <Button Padding="0" Click="OpenMedia" ContextRequested="ShotMenu" HorizontalAlignment="Stretch" ToolTip.Tip="查看截图 · 右键更换或删除">
+            <vm:Thumbnail File="{Binding File}" Width="256" MaxHeight="200" Stretch="Uniform"/>
+           </Button>
+          </DataTemplate></ItemsControl.ItemTemplate>
+         </ItemsControl>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding Editing}" Spacing="8">
+         <TextBlock Text="游戏名称"/><TextBox Text="{Binding GameTitle}"/>
+         <Grid ColumnDefinitions="90,*" ColumnSpacing="8">
+          <TextBox Text="{Binding Year}" PlaceholderText="发行年份" MaxLength="4"/>
+          <TextBox Grid.Column="1" Text="{Binding Category}" PlaceholderText="类型"/>
+         </Grid>
+         <TextBox Text="{Binding Publisher}" PlaceholderText="厂商"/>
+         <TextBox Text="{Binding Aliases}" PlaceholderText="别名，用逗号分隔"/>
+         <TextBox Text="{Binding Tags}" PlaceholderText="标签，用逗号分隔"/>
+         <TextBox Text="{Binding Description}" PlaceholderText="游戏介绍" TextWrapping="Wrap" AcceptsReturn="True" Height="95"/>
+         <TextBlock Text="启动文件"/>
+         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+          <TextBox Text="{Binding Entry}"/><Button Grid.Column="1" Content="浏览" Click="PickEntry"/>
+         </Grid>
+         <Button Content="选择海报" Click="PickPoster"/>
+         <Image Source="{Binding Poster}" Width="120" Height="160" Stretch="UniformToFill"/>
+        </StackPanel>
+       </StackPanel>
+      </ScrollViewer>
+      <StackPanel Grid.Row="2" Spacing="6">
+       <UniformGrid Columns="2" IsVisible="{Binding Editing}">
+        <Button Content="取消" Command="{Binding DiscardCommand}" HorizontalAlignment="Stretch" Margin="3"/>
+        <Button Content="保存档案" Classes="primary" Command="{Binding SaveCommand}" HorizontalAlignment="Stretch" Margin="3"/>
+       </UniformGrid>
+      </StackPanel>
+     </Grid>
+    </Grid>
+   </Border>
+  </Grid>
+  <Grid Grid.Row="1" Background="#111722" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="12" Margin="16,6">
+   <ScrollViewer MaxHeight="52" VerticalAlignment="Center"><SelectableTextBlock Foreground="#A1AFC4" FontSize="12" Text="{Binding Message}" TextWrapping="Wrap"/></ScrollViewer>
+   <TextBlock Grid.Column="2" Classes="muted" Text="海报大小" VerticalAlignment="Center" IsVisible="{Binding !Compact}"/>
+   <Slider Grid.Column="3" Width="118" Minimum="118" Maximum="238" Value="{Binding CoverSize}" IsVisible="{Binding !Compact}"/>
+  </Grid>
+ </Grid>
+  <Grid Grid.Row="1" Name="Layers" IsVisible="False"/>
+ </Grid>
+</Window>

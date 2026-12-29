@@ -1,0 +1,10 @@
+{
+  "id": "dos.xms",
+  "section": "dos",
+  "key": "xms",
+  "label": "扩展内存 XMS",
+  "help": "启用 XMS 内存支持。",
+  "kind": "boolean",
+  "default": true,
+  "source": "https://www.dosbox-staging.org/0.83/manual/system/memory/"
+}

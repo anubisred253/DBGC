@@ -1,0 +1,18 @@
+2026-12-28 14:13:49.667 | SDL: Version 2.32.10 initialised
+2026-12-28 14:13:49.667 | SDL: windows video initialised
+2026-12-28 14:13:49.695 | CAPTURE: Image capturer started
+2026-12-28 14:13:49.780 | SDL: wasapi audio initialised
+2026-12-28 14:13:50.652 | DISPLAY: Using 960x720 window size in windowed mode on display-0
+2026-12-28 14:13:50.811 | OPENGL: Version: 3.3, GLSL version: 3.30 - Build 20.19.15.4835, vendor: Intel
+2026-12-28 14:13:50.813 | RENDER: Using shader 'interpolation/sharp'
+2026-12-28 14:13:50.825 | RENDER: Auto-switched to P22 CRT color profile
+2026-12-28 14:13:50.825 | RENDER: Auto-switched to 7800K colour temperature
+2026-12-28 14:13:50.825 | RENDER: Deinterlacing disabled
+2026-12-28 14:13:50.825 | RENDER: Dedithering disabled
+2026-12-28 14:13:50.962 | RENDER: Auto-switched to P22 CRT color profile
+2026-12-28 14:13:50.962 | RENDER: Auto-switched to 7800K colour temperature
+2026-12-28 14:13:51.008 | DISPLAY: VGA 720x400 16-colour text mode 03h at 70.087 Hz, scaled to 960x720 pixels with 1:1.35 (20:27) pixel aspect ratio
+2026-12-28 14:13:51.008 | DISPLAY: Presenting at DOS rate without vsync
+2026-12-28 14:13:51.052 | DISPLAY: VGA 320x200 256-colour graphics mode 13h at 70.086 Hz, scaled to 960x720 pixels with 1:1.2 (5:6) pixel aspect ratio
+2026-12-28 14:21:59.478 | CAPTURE: Capturing rendered image to '<TEMP>\corrected\image0001-rendered.png'
+2026-12-28 14:22:00.523 | CAPTURE: Image capturer shutting down

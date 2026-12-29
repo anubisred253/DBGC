@@ -1,0 +1,30 @@
+CONFIG -get
+cpu.core = normal
+cpu.cputype = 386
+cpu.cpu_cycles = 3000
+cpu.cpu_cycles_protected = auto
+cpu.cpu_throttle = off
+cpu.cycleup = 10
+cpu.cycledown = 20
+cpu.cpu_idle = on
+dosbox.memsize = 8
+dos.xms = off
+dos.ems = off
+dos.umb = off
+
+MEM
+
+[37;1mMemory Type           Total        Used         Free[0m
+----------------   ----------   ----------   ----------
+[36;1mConventional    [0m         640K           7K         633K
+----------------   ----------   ----------   ----------
+[36;1mTotal under 1 MB[0m         640K           7K         633K
+
+Largest free Conventional Memory block   632K (647,088 bytes)
+
+Staging
+2026-12-28 14:29:39.290 | MEMORY: Using 2048 DOS memory pages (8 MB) at address: 000001C1D2DA0060
+2026-12-28 14:29:48.525 | MIDI: Error opening MIDI device 'port'; using 'none' (disabling MIDI output)
+2026-12-28 14:29:49.501 | DISPLAY: VGA 640x480 16-colour graphics mode 12h at 59.94 Hz, scaled to 1067x800 pixels with 1:1 (1:1) pixel aspect ratio
+2026-12-28 14:30:45.193 | atexit
+exit=0

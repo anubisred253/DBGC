@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+artifacts/
+local/
+/Flame Dragon Knights 2/
+/game-*/
+/Games/
+/Data/
+/Emulators/
+**/.dbgc/
+*.bundle
+tests/fixtures/dos/RESULT.TXT

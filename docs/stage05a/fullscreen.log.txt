@@ -1,0 +1,17 @@
+2026-12-28 14:22:17.377 | SDL: Version 2.32.10 initialised
+2026-12-28 14:22:17.377 | SDL: windows video initialised
+2026-12-28 14:22:17.391 | CAPTURE: Image capturer started
+2026-12-28 14:22:25.821 | DISPLAY: Using 1067x800 window size in windowed mode on display-0
+2026-12-28 14:22:25.877 | SDL: Using 'direct3d' SDL render driver
+2026-12-28 14:22:25.877 | RENDER: Auto-switched to P22 CRT color profile
+2026-12-28 14:22:25.877 | RENDER: Auto-switched to 7800K colour temperature
+2026-12-28 14:22:25.882 | DISPLAY: Limiting viewport size to 80% of the desktop (1536x864 logical units, 1536x864 pixels)
+2026-12-28 14:22:25.882 | RENDER: Deinterlacing disabled
+2026-12-28 14:22:25.882 | RENDER: Dedithering disabled
+2026-12-28 14:22:25.975 | RENDER: Auto-switched to P22 CRT color profile
+2026-12-28 14:22:25.975 | RENDER: Auto-switched to 7800K colour temperature
+2026-12-28 14:22:25.976 | DISPLAY: VGA 720x400 16-colour text mode 03h at 70.087 Hz, scaled to 1067x800 pixels with 1:1.35 (20:27) pixel aspect ratio
+2026-12-28 14:22:25.976 | DISPLAY: Presenting at DOS rate without vsync
+2026-12-28 14:22:25.988 | DISPLAY: VGA 320x200 256-colour graphics mode 13h at 70.086 Hz, scaled to 1067x800 pixels with 1:1.2 (5:6) pixel aspect ratio
+2026-12-28 14:22:28.114 | CAPTURE: Capturing rendered image to '<TEMP>\fullscreen\image0001-rendered.png'
+2026-12-28 14:22:28.927 | CAPTURE: Image capturer shutting down

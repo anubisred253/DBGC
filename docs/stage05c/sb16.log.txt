@@ -1,0 +1,73 @@
+CONFIG -get
+sblaster.sbtype = sb16
+sblaster.sbbase = 220
+sblaster.irq = 7
+sblaster.dma = 1
+sblaster.hdma = 5
+sblaster.sbmixer = on
+sblaster.oplmode = opl3
+sblaster.sb_filter = modern
+sblaster.opl_filter = auto
+mixer.nosound = off
+mixer.rate = 48000
+mixer.blocksize = 1024
+mixer.prebuffer = 25
+mixer.negotiate = off
+mixer.compressor = on
+mixer.crossfeed = light
+mixer.reverb = small
+mixer.chorus = off
+mixer.denoiser = on
+midi.mididevice = port
+midi.mpu401 = intelligent
+midi.raw_midi_output = off
+mouse.mouse_capture = onclick
+mouse.mouse_middle_release = on
+mouse.mouse_multi_display_aware = on
+mouse.mouse_sensitivity = 100
+mouse.mouse_raw_input = on
+mouse.builtin_dos_mouse_driver = on
+mouse.builtin_dos_mouse_driver_model = 2button
+mouse.builtin_dos_mouse_driver_move_threshold = 1
+sdl.keyboard_capture = off
+dos.keyboard_layout = us
+joystick.joysticktype = auto
+joystick.timed = on
+joystick.swap34 = off
+joystick.buttonwrap = off
+joystick.deadzone = 10
+joystick.use_joy_calibration_hotkeys = off
+joystick.autofire = off
+joystick.circularinput = on
+sblaster.sbwarmup = 100
+sblaster.opl_remove_dc_bias = off
+
+MIXER
+[37;1mChannel      Volume    Volume (dB)   Mode     Xfeed  Reverb  Chorus[0m
+[36;1mMASTER[0m        50:50    -6.00:-6.00   Stereo       -       -       -
+[36;1mOPL[0m          100:100   +0.00:+0.00   Stereo      20      40     off
+[36;1mPCSPEAKER[0m    100:100   +0.00:+0.00   Mono         -      40     off
+[36;1mSB[0m           100:100   +0.00:+0.00   Stereo     off       8     off
+
+
+Staging
+2026-12-28 14:44:32.265 | MIXER: Initialised stereo 48000 Hz audio with 1024 sample frame buffer
+2026-12-28 14:44:32.266 | MIXER: Reverb enabled ('small' preset)
+2026-12-28 14:44:32.266 | MIXER: Master compressor enabled
+2026-12-28 14:44:32.266 | MIXER: Crossfeed enabled ('light' preset)
+2026-12-28 14:44:32.723 | MIDI: Opened device 'win32'
+2026-12-28 14:44:32.724 | OPL: Operating at 49716 Hz and downsampling to the output rate
+2026-12-28 14:44:32.724 | OPL: Noise gate enabled
+2026-12-28 14:44:32.724 | OPL: Running OPL3 on ports 220h and 388h
+2026-12-28 14:44:32.724 | OPL: Sound Blaster 16 OPL output filter enabled
+2026-12-28 14:44:32.724 | SB16: Modern DAC output filter enabled
+2026-12-28 14:44:32.724 | SB16: Setting 'BLASTER' environment variable to 'A220 I7 D1 H5 T6'
+2026-12-28 14:44:32.724 | SB16: Running on port 220h, IRQ 7, DMA 1, and high DMA 5
+2026-12-28 14:44:32.738 | LOCALE: Loaded keyboard layout 'us' - 'US (standard, QWERTY/national)'
+2026-12-28 14:44:32.867 | MOUSE: Will be captured after the first left or right button click
+2026-12-28 14:44:32.867 | MOUSE: Middle button will capture/release the mouse (clicks not sent to the game/program)
+2026-12-28 14:44:32.953 | MAPPER: No joysticks found
+2026-12-28 14:44:32.953 | MAPPER: Loaded default key bindings
+2026-12-28 14:44:33.131 | OPL: Shutting down OPL3
+2026-12-28 14:44:33.131 | SB16: Shutting down
+exit=0

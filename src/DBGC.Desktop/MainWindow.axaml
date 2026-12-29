@@ -1,0 +1,70 @@
+<Window Icon="avares://DBGC.Desktop/Assets/dbgc.ico" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DBGC.Desktop" x:Class="DBGC.Desktop.MainWindow" x:DataType="vm:LauncherViewModel"
+        Title="DBGC · 游戏启动" Width="960" Height="570" MinWidth="810" MinHeight="535"
+        WindowStartupLocation="CenterScreen" RequestedThemeVariant="Light" Background="#F5F5F1" Foreground="#162B38">
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="14,9"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="10,9"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="Foreground" Value="#526473"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto" Margin="30,24" RowSpacing="24">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Border Background="#F6BB52" CornerRadius="9" Width="46" Height="46">
+        <Path Data="M 0 0 L 10 9 L 0 18 M 13 18 L 23 18" Stroke="#142B39" StrokeThickness="3"
+              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <StackPanel Grid.Column="1" Margin="13,0">
+        <TextBlock Text="DBGC" FontSize="23" FontWeight="Bold"/>
+        <TextBlock Text="DOSBox Game Center" Foreground="#526473" FontSize="12"/>
+      </StackPanel>
+      <Button Grid.Column="2" Content="载入测试样本" Command="{Binding LoadSampleCommand}"
+              IsVisible="{Binding HasSample}" IsEnabled="{Binding !Busy}"/>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="1.1*,*" ColumnSpacing="28">
+      <StackPanel Spacing="10" IsEnabled="{Binding !Busy}">
+        <TextBlock Text="启动设置" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,5"/>
+        <TextBlock Classes="caption" Text="DOSBox Staging"/>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <TextBox Text="{Binding Emulator}" PlaceholderText="模拟器程序路径"/>
+          <Button Grid.Column="1" Content="浏览" Click="PickEmulator"/>
+        </Grid>
+        <TextBlock Classes="caption" Text="游戏目录" Margin="0,6,0,0"/>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <TextBox Text="{Binding Root}" PlaceholderText="已解压的游戏文件夹"/>
+          <Button Grid.Column="1" Content="浏览" Click="PickRoot"/>
+        </Grid>
+        <TextBlock Classes="caption" Text="启动文件" Margin="0,6,0,0"/>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <TextBox Text="{Binding Entry}" PlaceholderText="EXE、COM 或 BAT"/>
+          <Button Grid.Column="1" Content="浏览" Click="PickEntry"/>
+        </Grid>
+      </StackPanel>
+      <Border Grid.Column="1" Background="#142B39" CornerRadius="12" Padding="20">
+        <Grid RowDefinitions="Auto,*" RowSpacing="16">
+          <TextBlock Text="CONF  预览" FontWeight="SemiBold" Foreground="#FFC966"/>
+          <ThemeVariantScope Grid.Row="1" RequestedThemeVariant="Dark"><TextBox Text="{Binding Preview, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True"
+                   TextWrapping="Wrap" FontFamily="Consolas,monospace" Background="Transparent" BorderThickness="0"
+                   Padding="0" Foreground="#D4F4E7"
+                   PlaceholderText="选择启动文件后显示本次配置"/></ThemeVariantScope>
+        </Grid>
+      </Border>
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+      <TextBlock VerticalAlignment="Center" Text="{Binding Status}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"/>
+      <Button Grid.Column="1" Content="打开日志" IsEnabled="{Binding LastLog, Converter={x:Static ObjectConverters.IsNotNull}}" Click="OpenLog"/>
+      <Button Grid.Column="2" Background="#F6BB52" Foreground="#142B39" FontWeight="Bold" Width="140" Height="44"
+              Command="{Binding RunCommand}" IsEnabled="{Binding Ready}" Content="{Binding RunLabel}"/>
+    </Grid>
+  </Grid>
+</Window>
+

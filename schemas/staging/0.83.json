@@ -1,0 +1,1871 @@
+{
+  "version": "0.83",
+  "platforms": [
+    "win-x64",
+    "osx-arm64"
+  ],
+  "defaultSource": "DOSBox Staging 0.83.1 CONFIG -writeconf",
+  "parameters": [
+    {
+      "id": "sdl.fullscreen",
+      "alsoIn": ["窗口与屏幕"],
+      "section": "sdl",
+      "key": "fullscreen",
+      "label": "全屏启动",
+      "help": "以全屏方式进入游戏。关闭后使用窗口模式。",
+      "kind": "boolean",
+      "default": false,
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "cpu.cpu_cycles",
+      "alsoIn": ["CPU"],
+      "section": "cpu",
+      "key": "cpu_cycles",
+      "label": "CPU 模拟速度",
+      "help": "控制实模式速度。游戏过快可降低数值，max 会尽量使用单核性能。",
+      "kind": "choiceOrInteger",
+      "default": 3000,
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/",
+      "min": 50,
+      "max": 2000000,
+      "choices": [
+        "max"
+      ],
+      "unit": "cycles/ms"
+    },
+    {
+      "id": "dosbox.memsize",
+      "alsoIn": ["内存"],
+      "section": "dosbox",
+      "key": "memsize",
+      "label": "模拟内存",
+      "help": "多数游戏使用 16 MB 即可。内存过大可能导致早期游戏无法启动。",
+      "kind": "integer",
+      "default": 16,
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/memory/",
+      "min": 1,
+      "max": 3072,
+      "unit": "MB"
+    },
+    {
+      "id": "sblaster.sbtype",
+      "alsoIn": ["声卡与 FM"],
+      "section": "sblaster",
+      "key": "sbtype",
+      "label": "声卡型号",
+      "help": "应与游戏内的声音设置一致。选择 none 或 off 可关闭 Sound Blaster 模拟。",
+      "kind": "choice",
+      "default": "sb16",
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/",
+      "choices": [
+        "gb",
+        "sb1",
+        "sb2",
+        "sbpro1",
+        "sbpro2",
+        "sb16",
+        "ess",
+        "none",
+        "off"
+      ]
+    },
+    {
+      "id": "sdl.output",
+      "section": "sdl",
+      "key": "output",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "渲染后端",
+      "help": "OpenGL 支持着色器。texture 使用双线性过滤，texturenb 使用最近邻。",
+      "kind": "choice",
+      "default": "opengl",
+      "choices": [
+        "opengl",
+        "texture",
+        "texturenb"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.display",
+      "section": "sdl",
+      "key": "display",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "显示器编号",
+      "help": "从 0 开始，0 为第一块屏幕。换机或拔出显示器后请重新核对编号。",
+      "kind": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "format": "display",
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.fullscreen_mode",
+      "windowsOnly": true,
+      "section": "sdl",
+      "key": "fullscreen_mode",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "全屏模式",
+      "help": "Windows 独占全屏出现问题时可尝试强制无边框。",
+      "kind": "choice",
+      "default": "standard",
+      "choices": [
+        "standard",
+        "forced-borderless"
+      ],
+      "visibleWhen": {
+        "id": "sdl.fullscreen",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.window_size",
+      "section": "sdl",
+      "key": "window_size",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "初始窗口大小",
+      "help": "可用 default、small、medium、large，或逻辑尺寸，如 960x720。",
+      "kind": "text",
+      "default": "default",
+      "visibleWhen": {
+        "id": "sdl.fullscreen",
+        "op": "eq",
+        "value": false
+      },
+      "format": "size",
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.window_position",
+      "section": "sdl",
+      "key": "window_position",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "窗口位置",
+      "help": "自动定位填 auto，或输入距左上角的坐标，如 100,80。",
+      "kind": "text",
+      "default": "auto",
+      "visibleWhen": {
+        "id": "sdl.fullscreen",
+        "op": "eq",
+        "value": false
+      },
+      "format": "position",
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.window_decorations",
+      "section": "sdl",
+      "key": "window_decorations",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "窗口边框",
+      "help": "关闭后隐藏标题栏和窗口边框。",
+      "kind": "boolean",
+      "default": true,
+      "visibleWhen": {
+        "id": "sdl.fullscreen",
+        "op": "eq",
+        "value": false
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.window_transparency",
+      "section": "sdl",
+      "key": "window_transparency",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "窗口透明度",
+      "help": "0 为不透明，90 为高透明度。",
+      "kind": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 90,
+      "visibleWhen": {
+        "id": "sdl.fullscreen",
+        "op": "eq",
+        "value": false
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.presentation_mode",
+      "section": "sdl",
+      "key": "presentation_mode",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "帧呈现模式",
+      "help": "auto 根据同步设置选择。host-rate 跟随屏幕，dos-rate 跟随 DOS 视频模式。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "dos-rate",
+        "host-rate"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "sdl.vsync",
+      "section": "sdl",
+      "key": "vsync",
+      "category": "窗口与屏幕",
+      "group": "advanced",
+      "label": "垂直同步",
+      "help": "开启可减少撕裂，但可能增加延迟。fullscreen-only 仅在全屏时同步。",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        "off",
+        "on",
+        "fullscreen-only"
+      ],
+      "visibleWhen": {
+        "id": "sdl.presentation_mode",
+        "op": "ne",
+        "value": "dos-rate"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/display-and-window/"
+    },
+    {
+      "id": "render.aspect",
+      "section": "render",
+      "key": "aspect",
+      "category": "比例与缩放",
+      "group": "advanced",
+      "label": "画面比例",
+      "help": "auto 校正为原显示比例，square-pixels 保持方形像素，stretch 拉伸以匹配视口。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "square-pixels",
+        "stretch",
+        "on",
+        "off"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/aspect-ratios-and-scaling/"
+    },
+    {
+      "id": "render.integer_scaling",
+      "section": "render",
+      "key": "integer_scaling",
+      "category": "比例与缩放",
+      "group": "advanced",
+      "label": "整数缩放",
+      "help": "内置 CRT 建议 auto。vertical 限制垂直倍数，horizontal 限制水平倍数，off 取消限制。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "vertical",
+        "horizontal",
+        "off"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/aspect-ratios-and-scaling/"
+    },
+    {
+      "id": "render.viewport",
+      "section": "render",
+      "key": "viewport",
+      "category": "比例与缩放",
+      "group": "advanced",
+      "label": "视口范围",
+      "help": "输入 fit、960x720、80% 或 relative 120% 100%。相对缩放允许 20% 至 300%。",
+      "kind": "text",
+      "default": "fit",
+      "format": "viewport",
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/aspect-ratios-and-scaling/"
+    },
+    {
+      "id": "render.shader",
+      "section": "render",
+      "key": "shader",
+      "category": "着色器与 CRT",
+      "group": "advanced",
+      "label": "着色器",
+      "help": "crt-auto 自动匹配显示模式。arcade 模拟街机扫描线，sharp 更锐利。低倍缩放可能回退到锐利模式。",
+      "kind": "choice",
+      "default": "crt-auto",
+      "choices": [
+        "crt-auto",
+        "crt-auto-machine",
+        "crt-auto-arcade",
+        "crt-auto-arcade-sharp",
+        "sharp",
+        "bilinear",
+        "nearest",
+        "interpolation/catmull-rom",
+        "crt/crt-hyllian",
+        "crt/vga-1080p",
+        "crt/vga-1080p-fake-double-scan",
+        "scaler/advinterp2x",
+        "scaler/advinterp3x",
+        "scaler/advmame2x",
+        "scaler/advmame3x",
+        "scaler/xbr-lv2-3d",
+        "scaler/xbr-lv2-noblend",
+        "scaler/xbr-lv3"
+      ],
+      "visibleWhen": {
+        "id": "sdl.output",
+        "op": "eq",
+        "value": "opengl"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/shaders/"
+    },
+    {
+      "id": "render.deinterlacing",
+      "section": "render",
+      "key": "deinterlacing",
+      "category": "着色器与 CRT",
+      "group": "advanced",
+      "label": "去隔行",
+      "help": "减轻老游戏视频中的横向黑线。强度越高，画面可能越粗糙。",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        "off",
+        "on",
+        "light",
+        "medium",
+        "strong",
+        "full"
+      ],
+      "visibleWhen": {
+        "id": "sdl.output",
+        "op": "eq",
+        "value": "opengl"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/special-features/"
+    },
+    {
+      "id": "render.dedithering",
+      "section": "render",
+      "key": "dedithering",
+      "category": "着色器与 CRT",
+      "group": "advanced",
+      "label": "消除棋盘抖色",
+      "help": "混合交错像素。可输入 0 至 100，或选择 on、off。",
+      "kind": "choiceOrInteger",
+      "default": "off",
+      "min": 0,
+      "max": 100,
+      "choices": [
+        "on",
+        "off"
+      ],
+      "visibleWhen": {
+        "id": "sdl.output",
+        "op": "eq",
+        "value": "opengl"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/special-features/"
+    },
+    {
+      "id": "render.color_space",
+      "section": "render",
+      "key": "color_space",
+      "category": "着色器与 CRT",
+      "group": "advanced",
+      "label": "显示器色彩空间",
+      "help": "匹配显示设备的实际色域。不确定时保留 srgb。",
+      "kind": "choice",
+      "default": "srgb",
+      "choices": [
+        "srgb",
+        "display-p3",
+        "dci-p3",
+        "dci-p3-d65",
+        "modern-p3",
+        "adobe-rgb",
+        "rec-2020"
+      ],
+      "visibleWhen": {
+        "id": "sdl.output",
+        "op": "eq",
+        "value": "opengl"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.image_adjustments",
+      "section": "render",
+      "key": "image_adjustments",
+      "category": "着色器与 CRT",
+      "group": "advanced",
+      "label": "启用图像调整",
+      "help": "关闭后保留调色值，仅应用色彩空间转换。",
+      "kind": "boolean",
+      "default": true,
+      "visibleWhen": {
+        "id": "sdl.output",
+        "op": "eq",
+        "value": "opengl"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.crt_color_profile",
+      "section": "render",
+      "key": "crt_color_profile",
+      "category": "着色器与 CRT",
+      "group": "advanced",
+      "label": "CRT 荧光粉色彩",
+      "help": "auto 匹配当前显示模式。none 不模拟荧光粉色彩。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "none",
+        "ebu",
+        "p22",
+        "smpte-c",
+        "philips",
+        "trinitron"
+      ],
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.brightness",
+      "section": "render",
+      "key": "brightness",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "亮度",
+      "help": "调节画面亮度。",
+      "kind": "integer",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.contrast",
+      "section": "render",
+      "key": "contrast",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "对比度",
+      "help": "调整明暗差异。",
+      "kind": "integer",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.gamma",
+      "section": "render",
+      "key": "gamma",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "伽马",
+      "help": "改变中间调亮度。",
+      "kind": "integer",
+      "default": 0,
+      "min": -50,
+      "max": 50,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.digital_contrast",
+      "section": "render",
+      "key": "digital_contrast",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "数字对比度",
+      "help": "调节数码对比度，过高会丢失暗部或亮部细节。",
+      "kind": "integer",
+      "default": 0,
+      "min": -50,
+      "max": 50,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.black_level",
+      "section": "render",
+      "key": "black_level",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "黑电平",
+      "help": "抬高黑色亮度，auto 跟随显示模式。",
+      "kind": "choiceOrInteger",
+      "default": "auto",
+      "min": 0,
+      "max": 100,
+      "choices": [
+        "auto"
+      ],
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.saturation",
+      "section": "render",
+      "key": "saturation",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "饱和度",
+      "help": "负值降低色彩强度，正值提高。",
+      "kind": "integer",
+      "default": 0,
+      "min": -50,
+      "max": 50,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.color_temperature",
+      "section": "render",
+      "key": "color_temperature",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "色温",
+      "help": "单位 K。6500 为常见中性白点，低值偏暖，高值偏冷。",
+      "kind": "choiceOrInteger",
+      "default": "auto",
+      "min": 3000,
+      "max": 10000,
+      "choices": [
+        "auto"
+      ],
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.color_temperature_luma_preserve",
+      "section": "render",
+      "key": "color_temperature_luma_preserve",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "色温亮度保留",
+      "help": "较高值保留更多亮度，也可能降低高光色准。",
+      "kind": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.red_gain",
+      "section": "render",
+      "key": "red_gain",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "红色增益",
+      "help": "100 表示保持原始增益。",
+      "kind": "integer",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.green_gain",
+      "section": "render",
+      "key": "green_gain",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "绿色增益",
+      "help": "100 表示保持原始增益。",
+      "kind": "integer",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "render.blue_gain",
+      "section": "render",
+      "key": "blue_gain",
+      "category": "图像微调",
+      "group": "advanced",
+      "label": "蓝色增益",
+      "help": "100 表示保持原始增益。",
+      "kind": "integer",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "visibleWhen": {
+        "id": "render.image_adjustments",
+        "op": "eq",
+        "value": true
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/graphics/rendering/colour-and-image-adjustments/"
+    },
+    {
+      "id": "cpu.core",
+      "section": "cpu",
+      "key": "core",
+      "category": "CPU",
+      "group": "advanced",
+      "label": "模拟核心",
+      "help": "auto 按模式选择核心。normal 适合时序敏感游戏，simple 适合早期程序，dynamic 适合运算量大的游戏。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "normal",
+        "simple",
+        "dynamic"
+      ],
+      "lockedWhen": {
+        "cpu.cputype": [
+          "386_prefetch"
+        ]
+      },
+      "lockedValue": "normal",
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/"
+    },
+    {
+      "id": "cpu.cputype",
+      "section": "cpu",
+      "key": "cputype",
+      "category": "CPU",
+      "group": "advanced",
+      "label": "CPU 型号",
+      "help": "一般使用 auto。386_prefetch 需要 normal 核心，切换型号后恢复原核心。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "386",
+        "386_fast",
+        "386_prefetch",
+        "486",
+        "pentium",
+        "pentium_mmx"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/"
+    },
+    {
+      "id": "cpu.cpu_cycles_protected",
+      "section": "cpu",
+      "key": "cpu_cycles_protected",
+      "category": "CPU",
+      "group": "advanced",
+      "label": "保护模式速度",
+      "help": "auto 沿用实模式速度，max 尽量使用单核性能。卡顿或声音断续时可降低固定值。",
+      "kind": "choiceOrInteger",
+      "default": 60000,
+      "choices": [
+        "auto",
+        "max"
+      ],
+      "min": 50,
+      "max": 2000000,
+      "unit": "cycles/ms",
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/"
+    },
+    {
+      "id": "cpu.cpu_throttle",
+      "section": "cpu",
+      "key": "cpu_throttle",
+      "category": "CPU",
+      "group": "advanced",
+      "label": "负载过高时降速",
+      "help": "仅固定速度生效。主机跟不上时允许降速，时序敏感的游戏建议关闭。",
+      "kind": "boolean",
+      "default": false,
+      "lockedWhen": {
+        "cpu.cpu_cycles": [
+          "max"
+        ],
+        "cpu.cpu_cycles_protected": [
+          "auto",
+          "max"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/"
+    },
+    {
+      "id": "cpu.cycleup",
+      "section": "cpu",
+      "key": "cycleup",
+      "category": "CPU",
+      "group": "advanced",
+      "label": "加速热键步长",
+      "help": "小于 100 按百分比增加，100 及以上按固定周期数增加。",
+      "kind": "integer",
+      "default": 10,
+      "min": 1,
+      "max": 1000000,
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/"
+    },
+    {
+      "id": "cpu.cycledown",
+      "section": "cpu",
+      "key": "cycledown",
+      "category": "CPU",
+      "group": "advanced",
+      "label": "减速热键步长",
+      "help": "小于 100 按百分比减少，100 及以上按固定周期数减少。",
+      "kind": "integer",
+      "default": 20,
+      "min": 1,
+      "max": 1000000,
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/"
+    },
+    {
+      "id": "cpu.cpu_idle",
+      "section": "cpu",
+      "key": "cpu_idle",
+      "category": "CPU",
+      "group": "advanced",
+      "label": "空闲时降低占用",
+      "help": "在 DOS 命令行及部分程序中模拟 HLT。与 DOSidle 等节能软件冲突时可关闭。",
+      "kind": "boolean",
+      "default": true,
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/cpu/"
+    },
+    {
+      "id": "dos.xms",
+      "section": "dos",
+      "key": "xms",
+      "category": "内存",
+      "group": "advanced",
+      "label": "XMS 扩展内存",
+      "help": "多数程序建议开启。早期游戏有兼容性问题时可尝试关闭。",
+      "kind": "boolean",
+      "default": true,
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/memory/"
+    },
+    {
+      "id": "dos.ems",
+      "section": "dos",
+      "key": "ems",
+      "category": "内存",
+      "group": "advanced",
+      "label": "EMS 分页内存",
+      "help": "on 为标准 EMS，off 关闭。emsboard 模拟实模式扩展卡，emm386 支持 VCPI。",
+      "kind": "choice",
+      "default": "on",
+      "choices": [
+        "on",
+        "off",
+        "emsboard",
+        "emm386"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/memory/"
+    },
+    {
+      "id": "dos.umb",
+      "section": "dos",
+      "key": "umb",
+      "category": "内存",
+      "group": "advanced",
+      "label": "UMB 上位内存块",
+      "help": "允许将部分 DOS 驱动加载到上位内存，腾出常规内存。",
+      "kind": "boolean",
+      "default": true,
+      "source": "https://www.dosbox-staging.org/0.83/manual/system/memory/"
+    },
+    {
+      "id": "sblaster.sbbase",
+      "section": "sblaster",
+      "key": "sbbase",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "声卡端口",
+      "help": "十六进制地址。游戏里的 I/O、Port 或 A 应与此一致。",
+      "kind": "choice",
+      "default": "220",
+      "choices": [
+        "220",
+        "240",
+        "260",
+        "280",
+        "2a0",
+        "2c0",
+        "2e0",
+        "300"
+      ],
+      "lockedWhen": {
+        "sblaster.sbtype": [
+          "off",
+          "none"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.irq",
+      "section": "sblaster",
+      "key": "irq",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "中断 IRQ",
+      "help": "对应游戏设置的 IRQ 或 BLASTER 的 I。",
+      "kind": "choice",
+      "default": "7",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "lockedWhen": {
+        "sblaster.sbtype": [
+          "off",
+          "none",
+          "gb"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.dma",
+      "section": "sblaster",
+      "key": "dma",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "低位 DMA",
+      "help": "8 位传输通道，对应 D。",
+      "kind": "choice",
+      "default": "1",
+      "choices": [
+        "0",
+        "1",
+        "3",
+        "5",
+        "6",
+        "7"
+      ],
+      "lockedWhen": {
+        "sblaster.sbtype": [
+          "off",
+          "none",
+          "gb"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.hdma",
+      "section": "sblaster",
+      "key": "hdma",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "高位 DMA",
+      "help": "仅 Sound Blaster 16 使用，对应 H。",
+      "kind": "choice",
+      "default": "5",
+      "choices": [
+        "0",
+        "1",
+        "3",
+        "5",
+        "6",
+        "7"
+      ],
+      "visibleWhen": {
+        "id": "sblaster.sbtype",
+        "value": "sb16",
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.sbmixer",
+      "section": "sblaster",
+      "key": "sbmixer",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "同步声卡混音器",
+      "help": "允许游戏通过声卡混音器改变输出音量。",
+      "kind": "boolean",
+      "default": true,
+      "lockedWhen": {
+        "sblaster.sbtype": [
+          "none",
+          "off",
+          "gb",
+          "sb1",
+          "sb2"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.sb_filter",
+      "section": "sblaster",
+      "key": "sb_filter",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "数字音频滤波",
+      "help": "auto 按型号模拟，modern 为现代滤波，off 关闭。",
+      "kind": "choice",
+      "default": "modern",
+      "choices": [
+        "auto",
+        "modern",
+        "sb1",
+        "sb2",
+        "sbpro1",
+        "sbpro2",
+        "sb16",
+        "off"
+      ],
+      "lockedWhen": {
+        "sblaster.sbtype": [
+          "off",
+          "none",
+          "gb"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.oplmode",
+      "section": "sblaster",
+      "key": "oplmode",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "FM 合成器",
+      "help": "auto 跟随声卡，none 关闭 FM。ESFM 音色可搭配 ESS。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "opl2",
+        "dualopl2",
+        "opl3",
+        "opl3gold",
+        "esfm",
+        "none"
+      ],
+      "lockedWhen": {
+        "sblaster.sbtype": [
+          "none",
+          "off"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.opl_filter",
+      "section": "sblaster",
+      "key": "opl_filter",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "FM 滤波",
+      "help": "选择复古 FM 滤波模型，off 关闭。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "sb1",
+        "sb2",
+        "sbpro1",
+        "sbpro2",
+        "sb16",
+        "off"
+      ],
+      "visibleWhen": {
+        "id": "sblaster.oplmode",
+        "op": "ne",
+        "value": "none"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "mixer.nosound",
+      "section": "mixer",
+      "key": "nosound",
+      "category": "混音",
+      "group": "advanced",
+      "label": "关闭声音输出",
+      "help": "禁用内部混音器的音频输出。声卡硬件配置仍保留。",
+      "kind": "boolean",
+      "default": false,
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.rate",
+      "section": "mixer",
+      "key": "rate",
+      "category": "混音",
+      "group": "advanced",
+      "label": "采样率",
+      "help": "通常保留 48000 Hz。",
+      "kind": "integer",
+      "default": 48000,
+      "min": 8000,
+      "max": 96000,
+      "unit": "Hz",
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.blocksize",
+      "section": "mixer",
+      "key": "blocksize",
+      "category": "混音",
+      "group": "advanced",
+      "label": "音频缓冲帧数",
+      "help": "建议使用 2 的幂，如 512 或 1024。增大缓冲可减少断音。",
+      "kind": "integer",
+      "default": 1024,
+      "min": 64,
+      "max": 8192,
+      "unit": "帧",
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.prebuffer",
+      "section": "mixer",
+      "key": "prebuffer",
+      "category": "混音",
+      "group": "advanced",
+      "label": "预缓冲",
+      "help": "增加预缓冲可减轻断音，也会增加延迟。",
+      "kind": "integer",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "unit": "ms",
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.negotiate",
+      "section": "mixer",
+      "key": "negotiate",
+      "category": "混音",
+      "group": "advanced",
+      "label": "允许设备协商",
+      "help": "允许音频设备调整采样率和缓冲大小。",
+      "kind": "boolean",
+      "default": false,
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.compressor",
+      "section": "mixer",
+      "key": "compressor",
+      "category": "混音",
+      "group": "advanced",
+      "label": "动态压缩",
+      "help": "减轻多个声道混合后的峰值失真。",
+      "kind": "boolean",
+      "default": true,
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.crossfeed",
+      "section": "mixer",
+      "key": "crossfeed",
+      "category": "混音",
+      "group": "advanced",
+      "label": "耳机串音",
+      "help": "混合少量左右声道，减轻耳机左右声道分离感。",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        "off",
+        "light",
+        "normal",
+        "strong"
+      ],
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.reverb",
+      "section": "mixer",
+      "key": "reverb",
+      "category": "混音",
+      "group": "advanced",
+      "label": "混响",
+      "help": "选择房间大小。",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        "off",
+        "tiny",
+        "small",
+        "medium",
+        "large",
+        "huge"
+      ],
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.chorus",
+      "section": "mixer",
+      "key": "chorus",
+      "category": "混音",
+      "group": "advanced",
+      "label": "合唱效果",
+      "help": "增强合成音的空间感。",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        "off",
+        "light",
+        "normal",
+        "strong"
+      ],
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "mixer.denoiser",
+      "section": "mixer",
+      "key": "denoiser",
+      "category": "混音",
+      "group": "advanced",
+      "label": "降噪",
+      "help": "抑制 OPL 和 Sound Canvas 的底噪。",
+      "kind": "boolean",
+      "default": true,
+      "visibleWhen": {
+        "id": "mixer.nosound",
+        "value": false,
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/mixer/"
+    },
+    {
+      "id": "midi.mididevice",
+      "section": "midi",
+      "key": "mididevice",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "MIDI 输出",
+      "help": "port 使用系统端口。FluidSynth 需要音色库。MT-32 与 Sound Canvas 需另备 ROM 或插件。",
+      "kind": "choice",
+      "default": "port",
+      "choices": [
+        "port",
+        "fluidsynth",
+        "mt32",
+        "soundcanvas",
+        "none"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "midi.midiconfig",
+      "section": "midi",
+      "key": "midiconfig",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "系统 MIDI 端口",
+      "help": "填写端口编号或设备名，留空使用默认端口。",
+      "kind": "text",
+      "default": "",
+      "visibleWhen": {
+        "id": "midi.mididevice",
+        "value": "port",
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "midi.mpu401",
+      "section": "midi",
+      "key": "mpu401",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "MPU-401 接口",
+      "help": "老游戏通常使用 intelligent，部分游戏使用 uart。",
+      "kind": "choice",
+      "default": "intelligent",
+      "choices": [
+        "intelligent",
+        "uart",
+        "none"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "midi.raw_midi_output",
+      "section": "midi",
+      "key": "raw_midi_output",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "原始 MIDI 输出",
+      "help": "仅在需要保留原始事件时打开。",
+      "kind": "boolean",
+      "default": false,
+      "visibleWhen": {
+        "id": "midi.mididevice",
+        "value": "none",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "fluidsynth.soundfont",
+      "section": "fluidsynth",
+      "key": "soundfont",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "FluidSynth 音色库",
+      "help": "在单游戏设置中选择 SF2 或 SF3。导入的副本随游戏迁移。",
+      "kind": "file",
+      "format": "soundfont",
+      "visibleWhen": {
+        "id": "midi.mididevice",
+        "value": "fluidsynth",
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "fluidsynth.soundfont_volume",
+      "section": "fluidsynth",
+      "key": "soundfont_volume",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "音色库音量",
+      "help": "过高可能失真。",
+      "kind": "integer",
+      "default": 100,
+      "min": 1,
+      "max": 800,
+      "unit": "%",
+      "visibleWhen": {
+        "id": "midi.mididevice",
+        "value": "fluidsynth",
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "fluidsynth.fsynth_chorus",
+      "section": "fluidsynth",
+      "key": "fsynth_chorus",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "FluidSynth 合唱",
+      "help": "auto 由模拟器按音色库决定。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "visibleWhen": {
+        "id": "midi.mididevice",
+        "value": "fluidsynth",
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "fluidsynth.fsynth_reverb",
+      "section": "fluidsynth",
+      "key": "fsynth_reverb",
+      "category": "MIDI",
+      "group": "advanced",
+      "label": "FluidSynth 混响",
+      "help": "auto 由模拟器按音色库决定。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "visibleWhen": {
+        "id": "midi.mididevice",
+        "value": "fluidsynth",
+        "op": "eq"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/midi/"
+    },
+    {
+      "id": "mouse.mouse_capture",
+      "section": "mouse",
+      "key": "mouse_capture",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "鼠标捕获",
+      "help": "onclick 单击捕获，onstart 启动捕获，seamless 自由进出，nomouse 禁用。Ctrl+F10 切换捕获。",
+      "kind": "choice",
+      "default": "onclick",
+      "choices": [
+        "onclick",
+        "onstart",
+        "seamless",
+        "nomouse"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "mouse.mouse_middle_release",
+      "section": "mouse",
+      "key": "mouse_middle_release",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "中键释放",
+      "help": "在窗口模式下用中键释放鼠标。",
+      "kind": "boolean",
+      "default": true,
+      "visibleWhen": {
+        "id": "mouse.mouse_capture",
+        "value": "nomouse",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "mouse.mouse_multi_display_aware",
+      "section": "mouse",
+      "key": "mouse_multi_display_aware",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "多屏边界处理",
+      "help": "改善多显示器下的鼠标移动。",
+      "kind": "boolean",
+      "default": true,
+      "visibleWhen": {
+        "id": "mouse.mouse_capture",
+        "value": "nomouse",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "mouse.mouse_raw_input",
+      "section": "mouse",
+      "key": "mouse_raw_input",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "原始鼠标输入",
+      "help": "捕获后绕过系统鼠标加速。",
+      "kind": "boolean",
+      "default": true,
+      "visibleWhen": {
+        "id": "mouse.mouse_capture",
+        "value": "nomouse",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "mouse.mouse_sensitivity",
+      "section": "mouse",
+      "key": "mouse_sensitivity",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "鼠标灵敏度",
+      "help": "两轴统一调整，负值反向，0 禁用。提供常用范围。",
+      "kind": "integer",
+      "default": 100,
+      "min": -500,
+      "max": 500,
+      "unit": "%",
+      "visibleWhen": {
+        "id": "mouse.mouse_capture",
+        "value": "nomouse",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "mouse.builtin_dos_mouse_driver",
+      "section": "mouse",
+      "key": "builtin_dos_mouse_driver",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "DOS 鼠标驱动",
+      "help": "no-tsr 启用驱动但不模拟驻留，off 可改用游戏自带驱动。",
+      "kind": "choice",
+      "default": "on",
+      "choices": [
+        "on",
+        "no-tsr",
+        "off"
+      ],
+      "visibleWhen": {
+        "id": "mouse.mouse_capture",
+        "value": "nomouse",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "mouse.builtin_dos_mouse_driver_model",
+      "section": "mouse",
+      "key": "builtin_dos_mouse_driver_model",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "鼠标型号",
+      "help": "选择按键数或带滚轮的型号。",
+      "kind": "choice",
+      "default": "2button",
+      "choices": [
+        "2button",
+        "3button",
+        "wheel"
+      ],
+      "visibleWhen": {
+        "id": "mouse.builtin_dos_mouse_driver",
+        "value": "off",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "mouse.builtin_dos_mouse_driver_move_threshold",
+      "section": "mouse",
+      "key": "builtin_dos_mouse_driver_move_threshold",
+      "category": "鼠标",
+      "group": "advanced",
+      "label": "移动阈值",
+      "help": "增大可忽略微小移动。",
+      "kind": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 9,
+      "unit": "",
+      "visibleWhen": {
+        "id": "mouse.builtin_dos_mouse_driver",
+        "value": "off",
+        "op": "ne"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/mouse/"
+    },
+    {
+      "id": "sdl.keyboard_capture",
+      "section": "sdl",
+      "key": "keyboard_capture",
+      "category": "键盘与映射",
+      "group": "advanced",
+      "label": "捕获系统快捷键",
+      "help": "开启后 Alt+Tab 等快捷键可能被游戏接收。",
+      "kind": "boolean",
+      "default": false,
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/keymapper/"
+    },
+    {
+      "id": "sdl.mapperfile",
+      "section": "sdl",
+      "key": "mapperfile",
+      "category": "键盘与映射",
+      "group": "advanced",
+      "label": "独立按键映射",
+      "help": "在单游戏设置中导入 .map，或打开 Staging 映射器编辑游戏专用副本。",
+      "kind": "file",
+      "format": "mapper",
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/keymapper/"
+    },
+    {
+      "id": "dos.keyboard_layout",
+      "section": "dos",
+      "key": "keyboard_layout",
+      "category": "键盘与映射",
+      "group": "advanced",
+      "label": "DOS 键盘布局",
+      "help": "使用 Staging --list-layouts 列出的键盘代码。",
+      "kind": "choice",
+      "default": "us",
+      "choices": [
+        "auto",
+        "us",
+        "ux",
+        "co",
+        "dv",
+        "lh",
+        "rh",
+        "uk",
+        "uk168",
+        "kx",
+        "ar462",
+        "ar470",
+        "az",
+        "ba",
+        "be",
+        "bx",
+        "bg",
+        "bg103",
+        "bg241",
+        "bn",
+        "br",
+        "br274",
+        "by",
+        "ce",
+        "ce443",
+        "cf",
+        "cf445",
+        "cg",
+        "cz",
+        "cz243",
+        "cz489",
+        "de",
+        "gr453",
+        "dk",
+        "ee",
+        "es",
+        "sx",
+        "fi",
+        "fo",
+        "fr",
+        "fx",
+        "gk",
+        "gk220",
+        "gk459",
+        "hr",
+        "hu",
+        "hu208",
+        "hy",
+        "il",
+        "is",
+        "is161",
+        "it",
+        "it142",
+        "ix",
+        "ka",
+        "kk",
+        "kk476",
+        "ky",
+        "la",
+        "lt",
+        "lt210",
+        "lt211",
+        "lt221",
+        "lt456",
+        "lv",
+        "lv455",
+        "mk",
+        "mn",
+        "mt",
+        "mt103",
+        "ne",
+        "ng",
+        "nl",
+        "no",
+        "ph",
+        "pl",
+        "pl214",
+        "po",
+        "px",
+        "ro",
+        "ro446",
+        "ru",
+        "ru443",
+        "rx",
+        "rx443",
+        "sd",
+        "sf",
+        "si",
+        "sk",
+        "sq",
+        "sq448",
+        "sv",
+        "tj",
+        "tm",
+        "tr",
+        "tr440",
+        "tt",
+        "tt443",
+        "ur",
+        "ur1996",
+        "ur2001",
+        "ur2007",
+        "ur465",
+        "uz",
+        "vi",
+        "yc",
+        "yc450",
+        "yu"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/keymapper/"
+    },
+    {
+      "id": "joystick.joysticktype",
+      "section": "joystick",
+      "key": "joysticktype",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "手柄模拟",
+      "help": "auto 自动检测，hidden 仅做按键映射，disabled 完全关闭。",
+      "kind": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "2axis",
+        "4axis",
+        "4axis_2",
+        "fcs",
+        "ch",
+        "hidden",
+        "disabled"
+      ],
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "joystick.timed",
+      "section": "joystick",
+      "key": "timed",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "计时式摇杆",
+      "help": "按时间模拟游戏端口，摇杆漂移时可尝试关闭。",
+      "kind": "boolean",
+      "default": true,
+      "lockedWhen": {
+        "joystick.joysticktype": [
+          "disabled",
+          "hidden"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "joystick.swap34",
+      "section": "joystick",
+      "key": "swap34",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "交换第 3、4 轴",
+      "help": "调整四轴设备的后两轴顺序。",
+      "kind": "boolean",
+      "default": false,
+      "lockedWhen": {
+        "joystick.joysticktype": [
+          "disabled",
+          "hidden",
+          "2axis"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "joystick.buttonwrap",
+      "section": "joystick",
+      "key": "buttonwrap",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "循环映射多余按钮",
+      "help": "将多出的按键循环映射到模拟手柄。",
+      "kind": "boolean",
+      "default": false,
+      "lockedWhen": {
+        "joystick.joysticktype": [
+          "disabled",
+          "hidden"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "joystick.deadzone",
+      "section": "joystick",
+      "key": "deadzone",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "摇杆死区",
+      "help": "忽略中心附近的小幅移动，100 为数字式输入。",
+      "kind": "integer",
+      "default": 10,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "lockedWhen": {
+        "joystick.joysticktype": [
+          "disabled",
+          "hidden"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "joystick.use_joy_calibration_hotkeys",
+      "section": "joystick",
+      "key": "use_joy_calibration_hotkeys",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "校准快捷键",
+      "help": "启用 Staging 的摇杆校准快捷键。",
+      "kind": "boolean",
+      "default": false,
+      "lockedWhen": {
+        "joystick.joysticktype": [
+          "disabled",
+          "hidden"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "joystick.autofire",
+      "section": "joystick",
+      "key": "autofire",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "按住连发",
+      "help": "持续按住手柄按钮时自动重复触发。",
+      "kind": "boolean",
+      "default": false,
+      "lockedWhen": {
+        "joystick.joysticktype": [
+          "disabled",
+          "hidden"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "joystick.circularinput",
+      "section": "joystick",
+      "key": "circularinput",
+      "category": "手柄",
+      "group": "advanced",
+      "label": "圆形转方形",
+      "help": "把摇杆的圆形输入转换为方形范围。",
+      "kind": "boolean",
+      "default": false,
+      "lockedWhen": {
+        "joystick.joysticktype": [
+          "disabled",
+          "hidden"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/input/joystick/"
+    },
+    {
+      "id": "sblaster.opl_remove_dc_bias",
+      "section": "sblaster",
+      "key": "opl_remove_dc_bias",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "移除 FM 直流偏移",
+      "help": "部分游戏使用 FM 合成器播放采样，遇到直流偏移时可打开。",
+      "kind": "boolean",
+      "default": false,
+      "visibleWhen": {
+        "id": "sblaster.oplmode",
+        "op": "ne",
+        "value": "none"
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/"
+    },
+    {
+      "id": "sblaster.sbwarmup",
+      "section": "sblaster",
+      "key": "sbwarmup",
+      "category": "声卡与 FM",
+      "group": "advanced",
+      "label": "声卡启动静音",
+      "help": "减轻启动爆音。若音效开头被截断，可减小数值。",
+      "kind": "integer",
+      "default": 100,
+      "lockedWhen": {
+        "sblaster.sbtype": [
+          "off",
+          "none",
+          "gb"
+        ]
+      },
+      "source": "https://www.dosbox-staging.org/0.83/manual/sound/sound-devices/sound-blaster/",
+      "min": 0,
+      "max": 1000,
+      "unit": "ms"
+    }
+  ]
+}

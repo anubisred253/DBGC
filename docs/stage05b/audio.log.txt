@@ -1,0 +1,11 @@
+Before - KOUKAI2
+2026-12-28 14:29:47.317 | MIXER: Can't open audio device: 'WASAPI can't find requested audio endpoint: 找不到元素。'; sound output is disabled
+2026-12-28 14:29:47.317 | MIXER: Sound output disabled ('nosound' mode)
+2026-12-28 14:29:48.524 | MIDI:WIN32: Error opening device
+2026-12-28 14:29:48.525 | MIDI: Error opening MIDI device 'port'; using 'none' (disabling MIDI output)
+After - VER
+2026-12-28 14:33:55.426 | MIXER: Initialised stereo 48000 Hz audio with 1024 sample frame buffer
+2026-12-28 14:33:55.828 | MIDI: Opened device 'win32'
+After - DASH
+2026-12-28 14:33:56.767 | MIXER: Initialised stereo 48000 Hz audio with 1024 sample frame buffer
+2026-12-28 14:33:57.235 | MIDI: Opened device 'win32'

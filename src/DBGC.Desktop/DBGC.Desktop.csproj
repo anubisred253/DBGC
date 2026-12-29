@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets/dbgc.ico</ApplicationIcon>
+    <Product>DBGC</Product>
+    <Title>DBGC</Title>
+    <Description>DOSBox Game Center</Description>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/dbgc.ico" />
+    <Content Include="../../schemas/staging/0.83.json" Link="schemas/staging/0.83.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../tests/fixtures/dos/PROBE.BAT" Link="Sample/PROBE.BAT" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <ProjectReference Include="../DBGC.Core/DBGC.Core.csproj" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <Content Include="../../local/Emulators/Staging/**/*" Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(RuntimeIdentifier)' != 'osx-arm64'" Link="Emulators/Staging/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+  <Target Name="EnablePortableStaging" AfterTargets="Build" Condition="Exists('$(TargetDir)Emulators/Staging/dosbox.exe') And !Exists('$(TargetDir)Emulators/Staging/dosbox-staging.conf')">
+    <Touch Files="$(TargetDir)Emulators/Staging/dosbox-staging.conf" AlwaysCreate="true" />
+  </Target>
+</Project>
+

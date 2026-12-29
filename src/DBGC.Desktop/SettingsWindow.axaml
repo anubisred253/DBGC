@@ -1,0 +1,137 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:DBGC.Desktop" xmlns:core="using:DBGC.Core"
+    x:Class="DBGC.Desktop.SettingsWindow" x:DataType="vm:SettingsViewModel"
+    Background="#151F2C" Foreground="#F0F4F7">
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="13,9"/>
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+    <Style Selector="TextBlock.note">
+      <Setter Property="Foreground" Value="#B6C6D6"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*,Auto" Margin="22" RowSpacing="14" IsEnabled="{Binding !Testing}">
+    <Grid ColumnDefinitions="*,Auto">
+      <TextBlock Text="{Binding Heading}" FontSize="23" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <Button Content="全局设置" Tag="global" Click="Layer" IsVisible="{Binding GameScope}"/>
+        <Button Content="本页恢复继承" Command="{Binding InheritAllCommand}"/>
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="1.6*,*" ColumnSpacing="20">
+      <Grid RowDefinitions="Auto,*" RowSpacing="10">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,0,8,0">
+          <ComboBox Width="160" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}"/>
+          <TextBox Grid.Column="1" Text="{Binding Search}" PlaceholderText="搜索全部设置 · 中文名或原生键" />
+        </Grid>
+      <ScrollViewer Grid.Row="1">
+        <ItemsControl ItemsSource="{Binding Fields}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ParameterItem">
+              <Border Background="#1B2A3A" CornerRadius="9" Margin="0,0,8,10" Padding="16,12" IsVisible="{Binding Visible}">
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <TextBlock Text="{Binding Caption}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Foreground="#FFCA69" VerticalAlignment="Center" Text="{Binding Origin}"/>
+                    <Button Grid.Column="2" Content="恢复继承" Command="{Binding InheritCommand}" IsEnabled="{Binding Custom}" Padding="9,5"/>
+                  </Grid>
+                  <TextBlock Classes="note" Text="{Binding Hint}"/>
+                  <ContentControl Content="{Binding}" HorizontalContentAlignment="Stretch" IsEnabled="{Binding Available}">
+                    <ContentControl.DataTemplates>
+                      <DataTemplate DataType="{x:Type vm:BooleanItem}" x:DataType="vm:BooleanItem">
+                        <ToggleSwitch IsChecked="{Binding Checked, Mode=TwoWay}" OnContent="开启" OffContent="关闭"/>
+                      </DataTemplate>
+                      <DataTemplate DataType="{x:Type vm:ChoiceItem}" x:DataType="vm:ChoiceItem">
+                        <ComboBox ItemsSource="{Binding Definition.Choices}" SelectedItem="{Binding Text, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                      </DataTemplate>
+                      <DataTemplate DataType="{x:Type vm:MixedItem}" x:DataType="vm:MixedItem">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                          <TextBox Text="{Binding Text}" PlaceholderText="输入固定数值或选择特殊选项"/>
+                          <ItemsControl Grid.Column="1" ItemsSource="{Binding Definition.Choices}">
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate x:DataType="x:String">
+                                <Button Content="{Binding}" Command="{Binding $parent[ItemsControl].((vm:MixedItem)DataContext).ChooseCommand}" CommandParameter="{Binding}"/>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+                        </Grid>
+                      </DataTemplate>
+                      <DataTemplate DataType="{x:Type vm:ResourceItem}" x:DataType="vm:ResourceItem">
+                        <StackPanel Spacing="6">
+                          <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Classes="note"/>
+                          <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="选择文件" Click="ImportResource"/>
+                            <Button Content="打开映射器" IsVisible="{Binding Mapper}" Click="OpenMapper"/>
+                          </StackPanel>
+                        </StackPanel>
+                      </DataTemplate>
+                      <DataTemplate DataType="{x:Type vm:ParameterItem}" x:DataType="vm:ParameterItem">
+                        <TextBox Text="{Binding Text}"/>
+                      </DataTemplate>
+                    </ContentControl.DataTemplates>
+                  </ContentControl>
+                  <TextBlock Foreground="#FFABA1" Text="{Binding Error}" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                  <TextBlock Classes="note" Text="{Binding Definition.Help}"/>
+                  <TextBlock IsVisible="{Binding !Available}" Text="当前模式下不生效，已保留原值。" Foreground="#FFCA69" FontSize="12"/>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      </Grid>
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+        <StackPanel Spacing="8">
+          <StackPanel IsVisible="{Binding GlobalScope}" Spacing="7">
+            <TextBlock Text="DOSBox Staging  ·  全部游戏" FontWeight="SemiBold"/>
+            <TextBlock Name="EmulatorPath" Classes="note" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+            <WrapPanel>
+              <Button Content="选择模拟器" Click="PickEmulator" Margin="0,0,6,4"/>
+              <Button Content="使用内置" Click="Bundled" Margin="0,0,6,4"/>
+              <Button Content="运行日志" Click="Logs" Margin="0,0,0,4"/>
+            </WrapPanel>
+          </StackPanel>
+          <TextBlock Text="{Binding DisplayInfo}" Classes="note"/>
+          <StackPanel IsVisible="{Binding GameScope}" Spacing="8">
+            <TextBlock Text="游戏模板 · 保存设置后绑定" Classes="note"/>
+            <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}" HorizontalAlignment="Stretch" IsEnabled="{Binding Valid}"/>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button Content="新建" Tag="new" Click="Layer"/>
+              <Button Content="复制" Tag="copy" Click="Layer" IsEnabled="{Binding CanManage}"/>
+              <Button Content="编辑" Tag="edit" Click="Layer" IsEnabled="{Binding CanManage}"/>
+              <Button Content="删除" Click="DeleteTemplate" IsEnabled="{Binding CanManage}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button Content="从游戏复制" Click="CopyFrom"/>
+              <Button Content="批量应用覆盖" Click="Batch" IsEnabled="{Binding Valid}"/>
+            </StackPanel>
+          </StackPanel>
+          <TextBox IsVisible="{Binding TemplateScope}" Text="{Binding Name}" PlaceholderText="模板名称"/>
+          <TextBlock IsVisible="{Binding !GameScope}" Text="{Binding Impact}" TextWrapping="Wrap" Foreground="#FFCA69"/>
+        </StackPanel>
+      <Border Grid.Row="1" Background="#09121B" CornerRadius="9" Padding="14">
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+          <TextBlock Text="CONF  预览" Foreground="#FFCA69" FontWeight="Bold"/>
+          <ScrollViewer Grid.Row="1">
+            <SelectableTextBlock Text="{Binding Preview}" TextWrapping="Wrap" FontFamily="Consolas,monospace" Foreground="#D2EFD9"/>
+          </ScrollViewer>
+          <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" IsVisible="{Binding GameScope}" IsEnabled="{Binding Valid}">
+            <Button Content="导出 CONF" Click="Export"/>
+            <Button Content="运行游戏设置程序" Click="OpenSetup"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      </Grid>
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+      <TextBlock Text="{Binding Status}" Classes="note" VerticalAlignment="Center" MaxLines="4"/>
+      <Button Grid.Column="1" Content="重新加载定义" Command="{Binding ReloadCommand}" IsEnabled="{Binding Valid}"/>
+      <Button Grid.Column="2" Content="关闭" Click="Dismiss"/>
+      <Button Grid.Column="3" Content="试运行" Click="Trial" IsVisible="{Binding GameScope}" IsEnabled="{Binding Valid}"/>
+      <Button Grid.Column="4" Background="#F6BB52" Foreground="#111B25" Content="保存设置" Click="SaveSettings" IsEnabled="{Binding Valid}"/>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,23 @@
+2026-12-28 14:40:25.794 | MIXER: Initialised stereo 48000 Hz audio with 1024 sample frame buffer
+2026-12-28 14:40:25.794 | MIXER: Reverb enabled ('small' preset)
+2026-12-28 14:40:25.794 | MIXER: Master compressor enabled
+2026-12-28 14:40:25.794 | MIXER: Crossfeed enabled ('light' preset)
+2026-12-28 14:40:26.203 | MIDI: Opened device 'win32'
+2026-12-28 14:40:26.204 | OPL: Operating at 49716 Hz and downsampling to the output rate
+2026-12-28 14:40:26.204 | OPL: Noise gate enabled
+2026-12-28 14:40:26.204 | OPL: Running OPL3 on ports 220h and 388h
+2026-12-28 14:40:26.204 | OPL: Sound Blaster 16 OPL output filter enabled
+2026-12-28 14:40:26.204 | SB16: Modern DAC output filter enabled
+2026-12-28 14:40:26.204 | SB16: Setting 'BLASTER' environment variable to 'A220 I7 D1 H5 T6'
+2026-12-28 14:40:26.204 | SB16: Running on port 220h, IRQ 7, DMA 1, and high DMA 5
+2026-12-28 14:40:26.219 | LOCALE: Loaded keyboard layout 'us' - 'US (standard, QWERTY/national)'
+2026-12-28 14:40:26.347 | MOUSE: Will be captured after the first left or right button click
+2026-12-28 14:40:26.347 | MOUSE: Middle button will capture/release the mouse (clicks not sent to the game/program)
+2026-12-28 14:40:26.430 | MAPPER: No joysticks found
+2026-12-28 14:40:26.430 | MAPPER: Loaded default key bindings
+2026-12-28 14:41:13.912 | SB16: Resetting DSP
+2026-12-28 14:43:03.317 | SB16: Resetting DSP
+2026-12-28 14:44:05.390 | SB16: Resetting DSP
+2026-12-28 14:45:11.762 | OPL: Shutting down OPL3
+2026-12-28 14:45:11.762 | SB16: Shutting down
+exit=0
