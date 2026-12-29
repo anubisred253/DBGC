@@ -96,6 +96,12 @@
           </StackPanel>
           <TextBlock Text="{Binding DisplayInfo}" Classes="note"/>
           <StackPanel IsVisible="{Binding GameScope}" Spacing="8">
+            <TextBlock Text="DOS 游戏目录" FontWeight="SemiBold"/>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+              <TextBlock Text="C:\" VerticalAlignment="Center" FontFamily="Consolas,monospace"/>
+              <TextBox Grid.Column="1" Text="{Binding DosDirectory}" PlaceholderText="留空使用根目录，例如填 DRA4"
+                       ToolTip.Tip="填写游戏要求的目录，如 DRA4 或 KOEI\SEA2。无需移动文件。"/>
+            </Grid>
             <TextBlock Text="游戏模板 · 保存设置后绑定" Classes="note"/>
             <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}" HorizontalAlignment="Stretch" IsEnabled="{Binding Valid}"/>
             <StackPanel Orientation="Horizontal" Spacing="6">

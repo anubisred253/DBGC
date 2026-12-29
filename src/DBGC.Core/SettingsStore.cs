@@ -32,7 +32,11 @@ public sealed record EffectiveSettings(Values Values, Dictionary<string, string>
     }
 }
 
-public sealed record SettingsChange(LocatedGame Game, Values Overrides, string? Binding);
+public sealed record SettingsChange(LocatedGame Game, Values Overrides, string? Binding)
+{
+    // Template and batch operations keep the target's launch location.
+    public string? DosDirectory { get; init; } = Game.Profile.DosDirectory;
+}
 
 public sealed partial class GameLibrary
 {
@@ -127,14 +131,16 @@ public sealed partial class GameLibrary
                 var template = change.Binding == null ? null : Layer(change.Binding).Values;
                 schema.Serialize(EffectiveSettings.Merge(global, template, change.Overrides).Values);
             }
-            foreach (var (game, values, binding) in changes)
+            foreach (var change in changes)
             {
+                var (game, values, binding) = change;
                 var id = game.Profile.Id.ToString();
-                if (!SameValues(values, game.Profile.Overrides))
+                if (!SameValues(values, game.Profile.Overrides) || change.DosDirectory != game.Profile.DosDirectory)
                 {
                     var path = GameFiles.Archive(game.Root);
                     var original = File.ReadAllBytes(path);
-                    var written = GameFiles.Write(game.Root, game.Profile with { Overrides = values }, game.Profile);
+                    var updated = game.Profile with { Overrides = values, DosDirectory = change.DosDirectory };
+                    var written = GameFiles.Write(game.Root, updated, game.Profile);
                     undo.Push((path, original, written));
                 }
                 using var cmd = binding == null

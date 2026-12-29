@@ -172,7 +172,7 @@ public partial class SettingsViewModel
         foreach (var (key, value) in draft) values[key] = value;
         var tool = setupFile == null ? Plan.Mapper(name) :
             LaunchPlan.Create(emulator, Game.Root, Path.GetRelativePath(Game.Root, setupFile),
-                Path.GetDirectoryName(Plan.ConfigPath)!, schema, values);
+                Path.GetDirectoryName(Plan.ConfigPath)!, schema, values, Plan.DosDirectory);
         Testing = true;
         TrialLog = StagingRunner.LogPath(tool);
         try

@@ -21,6 +21,7 @@ public sealed class StagingRunner
             {
                 // Revalidate files that may have moved since preview.
                 LaunchPlan.Create(plan.Emulator, plan.Root, plan.Entry, cache);
+                using var drive = DosMount.Prepare(plan);
                 await File.WriteAllTextAsync(plan.ConfigPath, plan.Config);
                 var start = new ProcessStartInfo(plan.Emulator)
                 {

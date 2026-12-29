@@ -64,7 +64,8 @@ public partial class LauncherViewModel : ObservableObject
         {
             if (Emulator.Length == 0) { Status = "请在「启动工具」中选择 DOSBox Staging。"; return; }
             if (File.Exists(Emulator) && Root.Length == 0) { Status = "请选择游戏目录或载入测试样本。"; return; }
-            plan = LaunchPlan.Create(Emulator, Root, Entry, cache, overrides: profile?.Overrides);
+            plan = LaunchPlan.Create(Emulator, Root, Entry, cache, overrides: profile?.Overrides,
+                dosDirectory: profile?.DosDirectory);
             Preview = plan.Config;
             Ready = true;
             Status = plan.Warning;

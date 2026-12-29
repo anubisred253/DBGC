@@ -8,13 +8,15 @@ public sealed class LaunchPlan
     public string Emulator { get; }
     public string Root { get; }
     public string Entry { get; }
+    public string? DosDirectory { get; }
     public string WorkingDirectory { get; }
     public string Config { get; }
     public string ConfigPath { get; }
     public ImmutableArray<string> Arguments { get; }
     public string Warning => "游戏可能将存档写回所选目录。";
 
-    private LaunchPlan(string emulator, string root, string relative, string cache, string settings, bool mapper = false)
+    private LaunchPlan(string emulator, string root, string relative, string cache, string settings, bool mapper = false,
+        string? dosDirectory = null)
     {
         Emulator = emulator;
         Root = root;
@@ -34,7 +36,14 @@ public sealed class LaunchPlan
         // AUTOEXEC passes through a DOS code page. For Unicode roots the host
         // process starts in the game folder, and DOS still changes to the entry.
         var mount = root;
-        if (root.Any(c => c > 127))
+        DosDirectory = DosMount.Normalize(dosDirectory);
+        if (DosDirectory != null)
+        {
+            WorkingDirectory = Path.Combine(cache, $"drive-{Path.GetFileNameWithoutExtension(ConfigPath)}");
+            directory = string.IsNullOrEmpty(directory) ? DosDirectory : DosDirectory + "/" + directory;
+            mount = ".";
+        }
+        else if (root.Any(c => c > 127))
         {
             WorkingDirectory = root;
             mount = ".";
@@ -57,7 +66,8 @@ public sealed class LaunchPlan
     }
 
     public static LaunchPlan Create(string emulator, string root, string entry, string cache,
-        ParameterSchema? schema = null, IReadOnlyDictionary<string, System.Text.Json.JsonElement>? overrides = null)
+        ParameterSchema? schema = null, IReadOnlyDictionary<string, System.Text.Json.JsonElement>? overrides = null,
+        string? dosDirectory = null)
     {
         if (!Path.IsPathFullyQualified(emulator) || !File.Exists(emulator))
             throw new FileNotFoundException("找不到模拟器，请重新选择 DOSBox Staging。");
@@ -89,6 +99,6 @@ public sealed class LaunchPlan
                 throw new ArgumentException("启动路径包含链接，请直接选择实际游戏目录。");
         }
         var settings = overrides == null ? "" : (schema ?? ParameterSchema.Load()).Serialize(overrides, root);
-        return new LaunchPlan(emulator, root, relative, Path.GetFullPath(cache), settings);
+        return new LaunchPlan(emulator, root, relative, Path.GetFullPath(cache), settings, dosDirectory: dosDirectory);
     }
 }

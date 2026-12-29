@@ -266,7 +266,8 @@ public partial class LibraryViewModel : ObservableObject, IDisposable
         try
         {
             var game = library!.Load(id);
-            if (loaded?.Root != game.Root || loaded.Profile.Entry != game.Profile.Entry)
+            if (loaded?.Root != game.Root || loaded.Profile.Entry != game.Profile.Entry ||
+                loaded.Profile.DosDirectory != game.Profile.DosDirectory)
             {
                 Reload(id);
                 Message = "游戏目录或入口已在外部更改。请核对更新后的档案，再点击运行。";

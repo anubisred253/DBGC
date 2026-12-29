@@ -123,6 +123,11 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] public partial string Status { get; set; } = "";
     [ObservableProperty] public partial bool Valid { get; set; }
     public LaunchPlan? Plan { get; private set; }
+    [ObservableProperty] public partial string DosDirectory { get; set; } = "";
+    partial void OnDosDirectoryChanged(string value)
+    {
+        if (Fields.Length > 0) Update();
+    }
 
     public async Task ExportAsync(string path)
     {
@@ -133,7 +138,8 @@ public partial class SettingsViewModel : ObservableObject
             throw new IOException("请选择 .dbgc 以外的 .conf 路径。");
         await using var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
         await file.WriteAsync(System.Text.Encoding.UTF8.GetBytes(Plan.Config));
-        Status = "已导出本机配置副本。";
+        Status = Plan?.DosDirectory == null ? "已导出本机配置副本。" :
+            "已导出配置。DOS 游戏目录由 DBGC 在运行时创建，单独使用 CONF 需自行准备挂载目录。";
     }
 
     public SettingsViewModel(GameLibrary library, Guid? id, string emulator, string? schemaPath = null,
@@ -144,6 +150,7 @@ public partial class SettingsViewModel : ObservableObject
         this.schemaPath = schemaPath;
         if (id.HasValue) selectedGame = library.Load(id.Value);
         editing = layer;
+        if (GameScope) DosDirectory = Game.Profile.DosDirectory?.Replace('/', '\\') ?? "";
         schema = ParameterSchema.Load(schemaPath);
         Name = editing?.Name ?? "";
         RefreshLayers(id.HasValue ? library.Binding(id.Value) : null, layer?.Values ?? Game.Profile.Overrides);
@@ -220,6 +227,7 @@ public partial class SettingsViewModel : ObservableObject
         }
         try
         {
+            var directory = DosMount.Normalize(DosDirectory);
             Preview = schema.Serialize(effective, GameScope ? Game.Root : null);
             Valid = true;
             if (!GameScope)
@@ -228,7 +236,7 @@ public partial class SettingsViewModel : ObservableObject
                 return;
             }
             var cache = PortablePaths.Cache;
-            Plan = LaunchPlan.Create(emulator, Game.Root, Game.Profile.Entry, cache, schema, effective);
+            Plan = LaunchPlan.Create(emulator, Game.Root, Game.Profile.Entry, cache, schema, effective, directory);
             Preview = Plan.Config;
             Status = "试运行不保存设置，游戏仍可能写回实际存档。";
         }
@@ -252,9 +260,9 @@ public partial class SettingsViewModel : ObservableObject
         {
             if (GameScope)
             {
-                library.ApplySettings(schema, [new(Game, draft, BindingId)]);
+                library.ApplySettings(schema, [new(Game, draft, BindingId) { DosDirectory = DosMount.Normalize(DosDirectory) }]);
                 selectedGame = library.Load(Game.Profile.Id);
-                Status = "已保存单游戏覆盖及本库模板绑定。";
+                Status = "已保存本游戏的运行设置和模板绑定。";
             }
             else
             {

@@ -9,6 +9,8 @@ public sealed record GameProfile
     public required Guid Id { get; init; }
     public required string Title { get; init; }
     public required string Entry { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DosDirectory { get; init; }
     public string[] Aliases { get; init; } = [];
     public string Description { get; init; } = "";
     public string[] Tags { get; init; } = [];
