@@ -1,18 +1,26 @@
 # DBGC · DOSBox Game Center
 
-**1.0 · 简体中文 · Windows x64 / macOS Apple Silicon**
+**1.1 · 简体中文 · Windows x64 / macOS Apple Silicon**
 
 DBGC 是一款离线使用的 DOS 游戏管理器。你可以把分散在不同硬盘上的游戏放到同一面海报墙上，用中文名、别名和标签查找，双击封面启动。每款游戏都能记住自己的启动程序、模拟速度、画面、声卡和输入设置。
 
 DBGC 负责整理收藏、生成配置和启动游戏，实际模拟由 [DOSBox Staging](https://www.dosbox-staging.org/) 完成。公开下载包自带 .NET 运行时，模拟器从官方单独下载。无需编译或注册账号。
 
-**[下载 DBGC 1.0](https://github.com/anubisred253/DBGC/releases/tag/v1.0.0)** · [报告问题](https://github.com/anubisred253/DBGC/issues) · [留言交流](https://github.com/anubisred253/DBGC/discussions)
+**[下载 DBGC 1.1](https://github.com/anubisred253/DBGC/releases/tag/v1.1.0)** · [报告问题](https://github.com/anubisred253/DBGC/issues) · [留言交流](https://github.com/anubisred253/DBGC/discussions)
 
 [快速开始](#快速开始) · [游戏库](#管理游戏库) · [运行设置](#调整运行设置) · [备份与迁移](#备份与迁移) · [常见问题](#常见问题) · [源码与构建](#源码与构建)
 
-## 反馈与交流
+## 开源许可与维护方式
 
-DBGC 由作者独立开发和维护，暂不接受外部代码贡献或 Pull Request。
+从 v1.1 起，DBGC 自有代码采用 [Mozilla Public License 2.0（MPL-2.0）](LICENSE)，由作者独立维护。你可以使用、修改、分发代码，也可以用于商业项目。构建步骤见[源码与构建](#源码与构建)。
+
+- **自己使用**时，修改后无需公开源码。
+- **对外分发**时，须按 MPL-2.0 向接收者提供受许可文件的对应源码，包括你对这些文件的修改。分发可执行程序时，请告知接收者如何获取源码，并保留适用的许可和版权声明。
+- **与其他项目组合**时，不含 MPL 代码的独立文件可以采用其他许可证。第三方组件沿用各自的许可证。
+
+功能规划、代码修改和版本发布由作者负责，暂不接受外部代码贡献或 Pull Request。欢迎通过下方渠道反馈问题、提出建议，或分享老游戏的运行经验。
+
+## 反馈与交流
 
 - 在 [Issues](https://github.com/anubisred253/DBGC/issues) 报告问题或提出功能建议。反馈兼容性问题时，请附上操作系统、DBGC 与 DOSBox Staging 版本、游戏名称和复现步骤。
 - 在 [Discussions](https://github.com/anubisred253/DBGC/discussions) 留言、提问或分享配置经验。
@@ -25,8 +33,8 @@ DBGC 由作者独立开发和维护，暂不接受外部代码贡献或 Pull Req
 
 | DBGC 压缩包 | DOSBox Staging 0.83.1 | 启动方式 |
 | --- | --- | --- |
-| [Windows x64](https://github.com/anubisred253/DBGC/releases/download/v1.0.0/DBGC-win-x64-external.zip) | [官方 Windows ZIP](https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.83.1/dosbox-staging-windows-x64-v0.83.1.zip) | 打开 `DBGC.exe` |
-| [Apple Silicon Mac](https://github.com/anubisred253/DBGC/releases/download/v1.0.0/DBGC-osx-arm64-external.zip) | [官方 Mac DMG](https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.83.1/dosbox-staging-macOS-v0.83.1.dmg) | 打开 `DBGC.app` |
+| [Windows x64](https://github.com/anubisred253/DBGC/releases/download/v1.1.0/DBGC-win-x64-external.zip) | [官方 Windows ZIP](https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.83.1/dosbox-staging-windows-x64-v0.83.1.zip) | 打开 `DBGC.exe` |
+| [Apple Silicon Mac](https://github.com/anubisred253/DBGC/releases/download/v1.1.0/DBGC-osx-arm64-external.zip) | [官方 Mac DMG](https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.83.1/dosbox-staging-macOS-v0.83.1.dmg) | 打开 `DBGC.app` |
 
 下载同一行的两个文件。首次启动前按下面的方式放好模拟器，DBGC 就能自动识别。
 
@@ -39,7 +47,7 @@ DBGC 由作者独立开发和维护，暂不接受外部代码贡献或 Pull Req
 
 ### 2. 放入游戏
 
-请自备已解压、能从本地目录直接运行的 DOS 游戏。每款游戏放在一个独立的子目录，保留其原有文件结构。DBGC 1.0 不负责下载、安装、解压游戏或挂载光盘镜像。
+请自备已解压、能从本地目录直接运行的 DOS 游戏。每款游戏放在一个独立的子目录，保留其原有文件结构。DBGC 1.1 不负责下载、安装、解压游戏或挂载光盘镜像。
 
 ~~~text
 Games/
@@ -175,7 +183,7 @@ DBGC/
 
 先到 **编辑资料** 核对入口。游戏根目录支持中文，根目录以下的子目录和文件名请使用 DOS 8.3 短名，例如 `BIN/PLAY.BAT`。入口不能通过符号链接跳到其他位置。默认情况下，DBGC 把游戏根目录挂载为 C 盘，再进入入口所在目录执行程序。
 
-**源码版**　如果游戏提示找不到 `C:\DRA4\UNIT.DAT`，而 `UNIT.DAT` 就在游戏根目录，请打开这款游戏的 **运行设置 → DOS 游戏目录**，填写 `DRA4` 并保存。也可填写多层目录，如 `KOEI\SEA2`。留空可恢复默认挂载方式。
+**固定 DOS 路径**　如果游戏提示找不到 `C:\DRA4\UNIT.DAT`，而 `UNIT.DAT` 就在游戏根目录，请打开这款游戏的 **运行设置 → DOS 游戏目录**，填写 `DRA4` 并保存。也可填写多层目录，如 `KOEI\SEA2`。留空可恢复默认挂载方式。
 
 该设置随游戏保存在 `.dbgc/game.json`。DBGC 在运行时临时映射目录，无需移动文件，也不会挂载整个游戏库。写入映射目录的存档会保存在原游戏目录。Windows 需要本地游戏目录和支持目录联接的缓存盘（如 NTFS）。
 

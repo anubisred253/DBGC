@@ -83,7 +83,7 @@ public partial class LibraryWindow : Window
                 Children =
                 {
                     new TextBlock { Text = "DBGC · DOSBox Game Center", FontSize = 22 },
-                    new TextBlock { Text = "Version: 1.0" },
+                    new TextBlock { Text = $"v{typeof(LibraryWindow).Assembly.GetName().Version!.ToString(2)}" },
                     new HyperlinkButton { Content = repository, NavigateUri = new Uri(repository), Padding = new(0) },
                     close
                 }

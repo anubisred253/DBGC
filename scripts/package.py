@@ -153,12 +153,14 @@ def build(rid, bundled, local):
         require((app / schema).read_bytes() == (root / schema).read_bytes(), "Schema mismatch")
         require(not (app / "Emulators").exists(), "Unexpected emulator")
         shutil.copyfile(root / "docs/stage08/README.txt", resources / "README.txt")
+        for notice in ("LICENSE", "NOTICE"):
+            shutil.copyfile(root / notice, resources / notice)
         notices(resources / "Notices", rid, app, work / "obj/DBGC.Desktop/project.assets.json")
         if mac:
             icon(resources)
             metadata = dict(CFBundleName="DBGC", CFBundleDisplayName="DBGC", CFBundlePackageType="APPL",
                             CFBundleIdentifier="org.dbgc.desktop", CFBundleExecutable="DBGC",
-                            CFBundleVersion="9", CFBundleShortVersionString="1.0.0",
+                            CFBundleVersion="10", CFBundleShortVersionString="1.1.0",
                             CFBundleIconFile="DBGC.icns", NSHighResolutionCapable=True)
             (contents / "Info.plist").write_bytes(plistlib.dumps(metadata))
             exe = app / "DBGC"

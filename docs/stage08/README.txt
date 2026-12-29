@@ -1,5 +1,9 @@
-DBGC · DOSBox Game Center  |  1.0
+DBGC · DOSBox Game Center  |  1.1
 https://github.com/anubisred253/DBGC
+
+DBGC 自有代码采用 Mozilla Public License 2.0，详见随附的 LICENSE 和 NOTICE。
+本版对应源码 https://github.com/anubisred253/DBGC/tree/v1.1.0
+第三方组件的许可信息见 Notices 目录。
 
 启动与使用
 1. 完整解压，Windows 打开 DBGC.exe，Mac 打开 DBGC.app。
@@ -14,7 +18,7 @@ https://github.com/anubisred253/DBGC
 3. 每款游戏放在 Games 的独立子目录中。在左下角“游戏库管理”点“更新游戏库”。
    可添加其他父目录或移除默认目录。单入口自动收录，多个入口时选择启动程序。
    子目录和入口请使用英文 DOS 8.3 短文件名。只运行可信程序。
-4. 在“编辑资料”修改入口、标签和海报，在“运行设置”调整参数并保存。
+4. 在“编辑资料”修改入口、标签和海报，在“运行设置”调整参数并保存。若游戏要求固定路径（如 C:\DRA4），在“DOS 游戏目录”填 DRA4，留空使用根目录。
    双击封面或列表行启动，游戏内存读档。试运行也可能写回存档。
    退出码只反映模拟器状态，“全局设置”可打开日志。
 
